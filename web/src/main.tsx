@@ -1,3 +1,4 @@
+import { request } from "../open/practice";
 import { apiFetch, SignOut, pilot, Pilot } from "./Pilot";
 import { ClassAccess, Staff } from "./Classroom";
 import { Lesson, type Guide } from "./Lesson";
@@ -28,6 +29,31 @@ import "monaco-editor/languages/definitions/cpp/register.js";
 import Worker from "monaco-editor/editor/editor.worker.js?worker";
 import "./style.css";
 Object.assign(window, { MonacoEnvironment: { getWorker: () => new Worker() } });
+import "./mac.css";
+const macLab =
+  import.meta.env.DEV && !pilot && location.host === "127.0.0.1:5186";
+import "../open/water.css";
+import { attachWater } from "../open/Water";
+if (macLab) {
+  attachWater();
+  monaco.editor.defineTheme("apricot", {
+    base: "vs",
+    inherit: true,
+    rules: [
+      { token: "keyword", foreground: "993B11", fontStyle: "bold" },
+      { token: "comment", foreground: "646444" },
+      { token: "number", foreground: "842051" },
+      { token: "string", foreground: "145C4E" },
+    ],
+    colors: {
+      "editor.background": "#FFFAF4",
+      "editor.lineHighlightBackground": "#FFEDDA",
+      "editorCursor.foreground": "#B94613",
+      "editorLineNumber.foreground": "#856956",
+      "editor.selectionBackground": "#FFD9AD",
+    },
+  });
+}
 loader.config({ monaco });
 type Row = {
   input: string;
@@ -95,6 +121,536 @@ async function api(path: string, method = "GET", body?: unknown, key?: string) {
     );
   return data;
 }
+function Divider({
+  width,
+  resize,
+}: {
+  width: number;
+  resize: (x: number) => void;
+}) {
+  return (
+    <input
+      aria-label="Problem pane width"
+      onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+      onPointerMove={(e) => {
+        if (e.buttons)
+          resize(
+            Math.max(28, Math.min(60, (100 * e.clientX) / window.innerWidth)),
+          );
+      }}
+      type="range"
+      min="28"
+      max="60"
+      value={width}
+      onKeyDown={(e) => {
+        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+          e.preventDefault();
+          resize(
+            Math.min(
+              60,
+              Math.max(28, width + (e.key === "ArrowLeft" ? -1 : 1)),
+            ),
+          );
+        }
+      }}
+      readOnly
+    />
+  );
+}
+function SourceEditor({
+  path,
+  frozen,
+  plain,
+  source,
+  edit,
+  size,
+  wrap,
+}: {
+  path: string;
+  frozen?: boolean;
+  plain: boolean;
+  source: string;
+  edit: (value: string) => void;
+  size: number;
+  wrap: boolean;
+}) {
+  return (
+    <div className="editor">
+      {plain ? (
+        <textarea
+          readOnly={frozen}
+          aria-label="C++ source"
+          value={source}
+          style={{ fontSize: size }}
+          onChange={(e) => edit(e.target.value)}
+        />
+      ) : (
+        <Editor
+          path={path}
+          language="cpp"
+          theme={macLab ? "apricot" : "vs-dark"}
+          value={source}
+          onChange={(v) => edit(v ?? "")}
+          options={{
+            fontSize: size,
+            readOnly: frozen,
+            minimap: { enabled: false },
+            wordWrap: wrap ? "on" : "off",
+            automaticLayout: true,
+            scrollBeyondLastLine: false,
+            padding: { top: 14 },
+            tabFocusMode: true,
+          }}
+        />
+      )}
+    </div>
+  );
+}
+type Exercise = {
+  id: string;
+  topic: string;
+  level: string;
+  name: string;
+  text: string;
+  trace?: string;
+  starter?: string;
+  samples?: string[][];
+  hint?: string;
+  path?: string;
+};
+function OfflineWorkspace() {
+  const id = location.pathname.slice("/practice/".length);
+  const { data: items, error } = useQuery<Exercise[]>({
+    queryKey: ["practice"],
+    queryFn: async () => {
+      const r = await fetch("/lab/practice.json");
+      if (!r.ok) throw Error();
+      return r.json();
+    },
+    staleTime: Infinity,
+    retry: false,
+  });
+  const task = items?.find((t) => t.id === id);
+  if (!items || !task)
+    return (
+      <p role="status">
+        {error || items ? (
+          <>
+            Exercise unavailable.{" "}
+            <a href="/lab/#problems">Return to Problems</a>
+          </>
+        ) : (
+          "Opening your workspace…"
+        )}
+      </p>
+    );
+  return <SelfPractice task={task} items={items} />;
+}
+function exerciseCode(t: Exercise) {
+  return t.id.startsWith("nc")
+    ? "N" + String(Number(t.id.slice(2)) + 1).padStart(3, "0")
+    : t.id;
+}
+function SelfPractice({ task, items }: { task: Exercise; items: Exercise[] }) {
+  const id = task.id,
+    drill = id.startsWith("nc"),
+    index = Number(id.slice(2));
+  const cache = "cl.scratch." + id,
+    study = drill ? "#interview/" + index : "#task/" + id;
+  const addition = task.name === "Add Two Numbers";
+  const starter =
+    task.starter ||
+    (addition
+      ? `#include <iostream>
+using namespace std;
+
+struct Node {
+    int digit;
+    Node* next;
+};
+
+Node* readList() {
+    int n, digit;
+    if (!(cin >> n)) return nullptr;
+    Node head{0, nullptr};
+    Node* tail = &head;
+    for (int i = 0; i < n && cin >> digit; ++i)
+        tail = tail->next = new Node{digit, nullptr};
+    return head.next;
+}
+
+int main() {
+    Node* a = readList();
+    Node* b = readList();
+
+    // Add one column at a time. Print the digits in reverse order.
+    return 0;
+}`
+      : `#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    // Read your test case from cin and print the result to cout.
+    return 0;
+}`);
+  const sample =
+    task.samples?.[0] || (addition ? ["3 2 4 3\n3 5 6 4", "7 0 8"] : null);
+  function get(k: string, v: string) {
+    try {
+      return sessionStorage.getItem(cache + k) ?? v;
+    } catch {
+      return v;
+    }
+  }
+  function completed(): number[] {
+    try {
+      const a = JSON.parse(localStorage.getItem("nc-v1") || "[]");
+      return Array.isArray(a) ? a.filter(Number.isInteger) : [];
+    } catch {
+      return [];
+    }
+  }
+  const [source, setSource] = useState(() => get(".cpp", starter)),
+    [stdin, input] = useState(() => get(".in", sample?.[0] || ""));
+  const [width, resize] = useState(39),
+    [page, go] = useState("Problem"),
+    [plain, toggle] = useState(false),
+    [wrap, setWrap] = useState(true),
+    [size, font] = useState(15);
+  const [done, mark] = useState(() => completed().includes(index)),
+    [saved, save] = useState(true);
+  const [busy, setBusy] = useState(false),
+    [result, setResult] = useState<{
+      out: string;
+      source: string;
+      stdin: string;
+    } | null>(null),
+    [error, warn] = useState("");
+  const [hint, show] = useState(""),
+    [loading, wait] = useState(false);
+  useEffect(() => {
+    try {
+      localStorage.setItem("cl.lastPractice", study);
+    } catch {}
+  }, [study]);
+  function remember(k: string, v: string) {
+    try {
+      sessionStorage.setItem(cache + k, v);
+    } catch {
+      save(false);
+    }
+  }
+  function edit(v: string) {
+    setSource(v);
+    remember(".cpp", v);
+  }
+  function setInput(v: string) {
+    input(v);
+    remember(".in", v);
+  }
+  function complete() {
+    const old = completed();
+    try {
+      localStorage.setItem(
+        "nc-v1",
+        JSON.stringify(
+          done ? old.filter((x) => x !== index) : [...new Set([...old, index])],
+        ),
+      );
+      mark(!done);
+    } catch {
+      warn("Could not save progress on this browser.");
+    }
+  }
+  async function run() {
+    setBusy(true);
+    setResult(null);
+    warn("");
+    go("Results");
+    try {
+      const out = await request("run", { source, input: stdin });
+      setResult({ out, source, stdin });
+    } catch (e) {
+      warn(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  const changed =
+    result && (result.source !== source || result.stdin !== stdin);
+  const next = items[(items.indexOf(task) + 1) % items.length];
+  return (
+    <>
+      <header className="mac">
+        <strong>
+          <Layers /> CognitiveLearn
+        </strong>
+        <div className="workspaceLinks">
+          <a href="/lab/">Roadmap</a>
+          <a href="/lab/#problems">Problems</a>
+        </div>
+        <div className="workspaceLinks rightTools">
+          <a href="/lab/#history">Interviews</a>
+          <a href={"/practice/" + next.id}>Next problem →</a>
+        </div>
+      </header>
+      <nav>
+        {["Problem", "Code", "Results"].map((x) => (
+          <button key={x} aria-pressed={page === x} onClick={() => go(x)}>
+            {x}
+          </button>
+        ))}
+      </nav>
+      <main
+        data-page={page}
+        style={{ gridTemplateColumns: width + "% 8px minmax(0,1fr)" }}
+      >
+        <aside>
+          <small>
+            <BookOpen /> {task.topic.toUpperCase()}　/　{exerciseCode(task)}
+          </small>
+          <select
+            aria-label="Practice problem"
+            value={id}
+            className="taskPicker"
+            onChange={(e) => location.assign("/practice/" + e.target.value)}
+          >
+            {[...new Set(items.map((t) => t.topic))].map((topic) => (
+              <optgroup key={topic} label={topic}>
+                {items
+                  .filter((t) => t.topic === topic)
+                  .map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {exerciseCode(t)} · {t.name}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+          <h1>{task.name}</h1>
+          <div className="exerciseMeta">
+            <span className="pill">{task.level}</span>
+            {drill ? "Self-check" : "Practice variant"}
+          </div>
+          <p>{task.text}</p>
+          {addition && (
+            <>
+              <figure className="listAddition">
+                <small>EXAMPLE　·　342 + 465</small>
+                {[
+                  [2, 4, 3],
+                  [5, 6, 4],
+                  [7, 0, 8],
+                ].map((digits, i) => (
+                  <div key={i}>
+                    <span>{["", "+", "="][i]}</span>
+                    {digits.map((d, k) => (
+                      <span key={k}>
+                        {k > 0 && " → "}
+                        <b>{d}</b>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </figure>
+              <h3>Input and output</h3>
+              <p>
+                For this exercise, each line starts with a list length followed
+                by its digits, units first. Print the sum’s digits in the same
+                order, separated by spaces.
+              </p>
+            </>
+          )}
+          {sample && (
+            <>
+              <h3>Sample case</h3>
+              <div className="sample">
+                <pre>{sample[0]}</pre>→<code>{sample[1]}</code>
+              </div>
+            </>
+          )}
+          {task.trace && (
+            <>
+              <h3>Try tracing this case</h3>
+              <p>{task.trace[0].toUpperCase() + task.trace.slice(1)}.</p>
+            </>
+          )}
+          {!sample && (
+            <p>
+              Choose your own input format. Read from <code>cin</code> and print
+              to <code>cout</code>. Compare the output with your prediction.
+            </p>
+          )}
+          {task.hint && (
+            <details>
+              <summary>Show hint</summary>
+              <p>{task.hint}</p>
+            </details>
+          )}
+          <details className="coach">
+            <summary>Qwen2.5 · Local AI hint</summary>
+            <button
+              disabled={loading || busy}
+              onClick={async () => {
+                wait(true);
+                try {
+                  show(await request("hint", { id }));
+                } catch (e) {
+                  show(String(e));
+                } finally {
+                  wait(false);
+                }
+              }}
+            >
+              {loading ? "Thinking…" : "Get a hint"}
+            </button>
+            <p role="status">{hint}</p>
+          </details>
+          <div className="practiceActions">
+            <a className="invite" href={"/lab/#oral/" + id}>
+              Practice interview
+            </a>
+            {drill ? (
+              <a
+                href={"https://neetcode.io" + task.path}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Original problem ↗
+              </a>
+            ) : (
+              <a href={"/lab/" + study}>Sample predictions</a>
+            )}
+          </div>
+        </aside>
+        <Divider width={width} resize={resize} />
+        <section>
+          <article>
+            <div className="bar">
+              <b>
+                <Code2 /> C++17
+              </b>
+              <small>
+                {saved ? "Draft in this tab" : "Storage unavailable"}
+              </small>
+              <button onClick={() => toggle(!plain)}>
+                {plain ? "Editor" : "Plain text"}
+              </button>
+              <button
+                title="Font size"
+                onClick={() => font(size === 19 ? 13 : size + 2)}
+              >
+                Aa
+              </button>
+              <button
+                title="Wrap lines"
+                aria-pressed={wrap}
+                onClick={() => setWrap(!wrap)}
+              >
+                <WrapText />
+              </button>
+              <button
+                title="Reset"
+                onClick={() => {
+                  if (
+                    confirm("Replace this draft and input with the starter?")
+                  ) {
+                    edit(starter);
+                    setInput(sample?.[0] || "");
+                    setResult(null);
+                    warn("");
+                  }
+                }}
+              >
+                <RotateCcw />
+              </button>
+            </div>
+            <SourceEditor
+              path={"practice/" + id + ".cpp"}
+              plain={plain}
+              size={size}
+              wrap={wrap}
+              source={source}
+              edit={edit}
+            />
+            <footer>
+              <button
+                onClick={() => {
+                  go("Results");
+                  requestAnimationFrame(() =>
+                    document.getElementById("stdin")?.focus(),
+                  );
+                }}
+              >
+                Test input
+              </button>
+              <button
+                disabled={busy || loading || !source.trim()}
+                className={drill ? "" : "primary"}
+                onClick={run}
+              >
+                <Play />
+                {busy ? "Running…" : "Run"}
+              </button>
+              {drill ? (
+                <button
+                  className="primary"
+                  aria-pressed={done}
+                  onClick={complete}
+                >
+                  <Check />
+                  {done ? "Completed · Undo" : "Mark complete"}
+                </button>
+              ) : (
+                <a href={"/lab/" + study}>Check sample</a>
+              )}
+            </footer>
+          </article>
+          <div className="results">
+            <b>
+              <Terminal /> Results
+            </b>
+            <small className="live">C++17 · LOCAL RUNNER</small>
+            <div className="caseGrid">
+              <label>
+                Standard input
+                <textarea
+                  id="stdin"
+                  rows={3}
+                  placeholder="Enter input here"
+                  spellCheck={false}
+                  maxLength={8192}
+                  value={stdin}
+                  onChange={(e) => setInput(e.target.value)}
+                />
+              </label>
+              <div role="status">
+                {busy ? (
+                  "Checking isolation and running…"
+                ) : error ? (
+                  <p role="alert">{error}</p>
+                ) : result ? (
+                  <>
+                    <b>
+                      {changed
+                        ? "Previous run · code or input changed"
+                        : "Output"}
+                    </b>
+                    <pre>{result.out || "No output"}</pre>
+                  </>
+                ) : (
+                  "Run uses isolated Docker. Review the output yourself. No hidden tests or automatic grading."
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </>
+  );
+}
+
 function App() {
   const { data, error } = useQuery({
     queryKey: ["init"],
@@ -141,6 +697,13 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
   });
   const menu = profile.data?.catalogue ?? [];
   const info = menu.find((t) => t.slug === slug);
+  useEffect(() => {
+    if (macLab && info?.code && /^[A-Z]0[1-6]$/.test(info.code)) {
+      try {
+        localStorage.setItem("cl.lastPractice", "#task/" + info.code);
+      } catch {}
+    }
+  }, [info?.code]);
   const prerequisite = menu.find((t) => t.slug === info?.pre);
   const pair = !/^[a-z]0[1-8]$/.test(slug);
   const next = menu.find((t) => t.slug === profile.data?.path?.next);
@@ -176,7 +739,9 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
         ? q.state.data.feedback_status === "pending"
           ? 1500
           : false
-        : 800,
+        : macLab
+          ? 350
+          : 800,
   });
   const job = current.data,
     result = job?.result;
@@ -306,11 +871,20 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
   }
   return (
     <>
-      <header>
+      <header className={macLab ? "mac" : undefined}>
         <strong>
           <Layers /> CognitiveLearn
         </strong>
-        <span> / </span>Practice
+        {macLab ? (
+          <div className="workspaceLinks">
+            <a href="/lab/">Roadmap</a>
+            <a href="/lab/#problems">Problems</a>
+          </div>
+        ) : (
+          <>
+            <span> / </span>Practice
+          </>
+        )}
         <ClassAccess />
         {profile.data && (
           <Progress
@@ -469,6 +1043,14 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
                 </div>
               ))}
               {pair && <p>Equal values are allowed at distinct positions.</p>}
+              {macLab && info?.code && /^[A-Z]0[1-6]$/.test(info.code) && (
+                <div className="practiceActions">
+                  <a href={"/lab/#task/" + info.code}>Sample predictions</a>
+                  <a className="invite" href={"/lab/#oral/" + info.code}>
+                    Practice interview
+                  </a>
+                </div>
+              )}
               <div className="hint">
                 {initial.guided ? (
                   <>
@@ -533,35 +1115,7 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
             </>
           )}
         </aside>
-        <input
-          aria-label="Problem pane width"
-          onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
-          onPointerMove={(e) => {
-            if (e.buttons)
-              resize(
-                Math.max(
-                  28,
-                  Math.min(60, (100 * e.clientX) / window.innerWidth),
-                ),
-              );
-          }}
-          type="range"
-          min="28"
-          max="60"
-          value={width}
-          onKeyDown={(e) => {
-            if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-              e.preventDefault();
-              resize(
-                Math.min(
-                  60,
-                  Math.max(28, width + (e.key === "ArrowLeft" ? -1 : 1)),
-                ),
-              );
-            }
-          }}
-          readOnly
-        />
+        <Divider width={width} resize={resize} />
         <section>
           <article>
             <div className="bar">
@@ -621,37 +1175,15 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
                 ))}
               </details>
             )}
-            <div className="editor">
-              {plain ? (
-                <textarea
-                  readOnly={initial.frozen}
-                  aria-label="C++ source"
-                  value={source}
-                  style={{ fontSize: size }}
-                  onChange={(e) => edit(e.target.value)}
-                />
-              ) : (
-                <Editor
-                  path={
-                    initial.id + "/" + slug + "-v" + initial.number + ".cpp"
-                  }
-                  language="cpp"
-                  theme="vs-dark"
-                  value={source}
-                  onChange={(v) => edit(v ?? "")}
-                  options={{
-                    fontSize: size,
-                    readOnly: initial.frozen,
-                    minimap: { enabled: false },
-                    wordWrap: wrap ? "on" : "off",
-                    automaticLayout: true,
-                    scrollBeyondLastLine: false,
-                    padding: { top: 14 },
-                    tabFocusMode: true,
-                  }}
-                />
-              )}
-            </div>
+            <SourceEditor
+              path={initial.id + "/" + slug + "-v" + initial.number + ".cpp"}
+              frozen={initial.frozen}
+              plain={plain}
+              source={source}
+              edit={edit}
+              size={size}
+              wrap={wrap}
+            />
             <footer>
               {locked && <small>Draft only</small>}
               {task.example && !initial.frozen && (
@@ -730,6 +1262,19 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
                   {job.hints ? "Assisted" : "No hints"}{" "}
                   {job.mode === "fake" ? "· Simulated" : ""}
                 </h3>
+                {macLab &&
+                  result.verdict === "accepted" &&
+                  job.kind === "submit" &&
+                  job.mode === "docker" &&
+                  !job.review_needed &&
+                  !job.corrected && (
+                    <a
+                      className="oralLink"
+                      href={"/lab/#oral/accepted-" + job.id}
+                    >
+                      Start a solution interview →
+                    </a>
+                  )}
                 {result.verdict === "compile_error" ? (
                   <pre className="diagnostic">{result.message}</pre>
                 ) : (
@@ -836,6 +1381,10 @@ function Practice({ initial, task }: { initial: Session; task: Task }) {
 }
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={new QueryClient()}>
-    <Pilot student={<App />} staff={<Staff />} />
+    {macLab && location.pathname.startsWith("/practice/") ? (
+      <OfflineWorkspace />
+    ) : (
+      <Pilot student={<App />} staff={<Staff />} />
+    )}
   </QueryClientProvider>,
 );

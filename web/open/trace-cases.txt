@@ -1,0 +1,150 @@
+IDs 4, 7, 4 with the repeat at the very end
+the words aab and abb with the same distinct letters
+two threes and a target of six, with distinct positions required
+the three words eat, tea and eat
+IDs 1, 2, 1, 3, 2, 1 with k equal to two
+an empty string followed by a string containing the delimiter
+the array 2, 0, 3, 0
+two equal digits in different rows and columns of the same block
+the values 3, 2, 2, 1, 5
+a string containing only punctuation
+the sorted list 1, 3, 3, 9 with a target of six
+four zeroes and a requirement for unique triples
+heights 2, 9, 9, 3 where width also matters
+two basins separated by a short ridge, with heights 4, 1, 2, 1, 4
+strictly falling prices over three days
+the second occurrence of a in abba
+the letters AABA with one change allowed
+a pattern aab and the text abba
+a need for two As and a B in the text ABAA
+two equal maxima as the older one leaves the window
+a target smaller than every value in a two-item array
+a target at the start of the second row
+piles of sizes 3 and 7 and just two hours
+an unrotated sorted array
+the target 2 in the rotation 4, 5, 1, 2, 3
+a query earlier than the first write to a key
+one empty list and a second list containing two values
+a chain with only two nodes
+equal values at the heads of both lists
+a single node linked to itself
+a five-node chain with a middle node
+removing the head of a three-node list
+two nodes whose extra pointers refer to each other
+adding 99 and 1 across a final carry
+the input 3, 1, 3, 4, 2 with the repeated three
+capacity two with writes A and B, a read of A, then a write of C
+one empty stream and two streams with equal first values
+a five-node list split into groups of three
+a closing bracket of the wrong type inside a nested pair
+pushing the same minimum twice and popping it once
+the tokens 9, 4, subtract, where operand order matters
+equal temperatures followed by a warmer day
+two cars reaching the destination at exactly the same time
+the heights 2, 1, 2 including the last bar
+a root with only a left child
+a three-node chain with no right branches
+a longest path contained entirely in the left subtree
+a balanced root above an unbalanced subtree
+equal node values with different missing children
+two potential roots with the same value but different children
+one query node that is itself the ancestor of the other
+a second level with only one child on the next level
+a left subtree that extends below the entire right subtree
+a child tied with the maximum on its ancestor path
+a node larger than its parent but too small for its ancestor
+asking for the smallest key in a left-leaning tree
+a root that appears last in the inorder sequence
+a tree containing only negative values
+two trees with equal traversals but different missing children
+inserting cart and searching for car before inserting car
+a wildcard matching more than one branch
+two dictionary words with a shared prefix on the board
+an input consisting of one number
+a target of six with reusable candidates two and three
+two copies of one and one copy of two with target three
+three distinct elements after returning from the first branch
+the values 1, 2, 2 with repeated elements
+two pairs and a prefix containing both opening brackets
+a word that would require reusing a cell
+all possible palindromic splits of aab
+two digits where the second digit maps to four letters
+placing the first queen in a corner on a four by four board
+a new arrival tied with the current kth largest value
+equal weights on the two heaviest stones
+two points at the same distance on opposite sides of the origin
+three equal largest elements with k equal to two
+three copies of A and one B with a cooldown of two
+two followed users posting in alternating order
+an even number of arrivals with extreme values
+two land cells touching only diagonally
+a winding island where two paths reach the same cell
+a cycle of three vertices in the original graph
+a room equally far from two gates
+an isolated fresh orange separated by an empty cell
+a flat plateau connected to both oceans
+a region touching a border through one narrow corridor
+two courses that each require the other
+two independent prerequisites for a single course
+a cycle in one component and an isolated vertex
+four vertices with only one edge
+a triangle formed by the last edge
+two different shortest word transformations
+a slow direct link and a faster indirect route
+a lexicographically first flight that reaches a dead end too soon
+three collinear points with equal gaps
+a short path over high ground and a longer lower route
+a longer word appearing before its own prefix
+a cheaper path to a connection that has used all allowed stops
+the different ways to reach stair three
+fees 8 and 3 with either starting stair allowed
+rewards 4, 5, 4 where the largest single reward is in the middle
+rewards 5, 1, 5 where the endpoints conflict
+the even-length central palindrome in abba
+overlapping palindromes in aaa
+the digit string 101 where zero cannot stand alone
+an odd amount with only even coin values
+two negatives separated by a positive value
+a dictionary with two valid prefixes but only one valid full split
+the sequence 2, 2, 3 under strict increasing order
+a list with an odd total sum
+a grid with only one row
+the strings abc and ac where a letter is skipped
+prices 1, 2, 3, 0, 2 with the cooldown after a sale
+an amount of four with coins of value one and two
+a zero that can take either sign
+two source strings starting with the same letter
+a plateau of equal neighbouring cells
+choosing two letters from three copies of a
+converting the empty string into a two-letter target
+three balloons where the middle one is removed last
+the pattern a star b matching just b
+a nonempty list of all negative numbers
+a zero that can be jumped over
+several possible jumps within the first reachable range
+a candidate start that runs out of fuel at the third station
+duplicate cards needed to start two consecutive groups
+a triple that exceeds the target in just one component
+a late repetition of the first letter in abac
+a wildcard just before an unmatched closing bracket
+a new interval spanning two previously disjoint intervals
+two closed ranges sharing an endpoint
+two retained intervals that only touch
+one meeting starting exactly when another ends
+two meetings ending just as a third starts
+a query at the endpoint of several nested intervals
+a zero among two equal pairs
+a word with only the highest bit set
+moving from seven to eight in the list of counts
+the low bit moving across all 32 positions
+the missing value being zero
+a carry that propagates across several set bits
+a reversed result just outside the signed integer range
+the centre cell of a three by three matrix
+a rectangular spiral ending with one narrow row
+a zero in the first row and another in the first column
+a number that revisits an earlier sum before reaching one
+the digits 9, 9, 9 with a final carry
+a negative exponent and a nonzero fractional base
+multiplying the strings 99 and 99 with overlapping carries
+two copies of the same corner of a unit square

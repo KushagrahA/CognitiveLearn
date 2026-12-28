@@ -1,0 +1,150 @@
+Scan integer IDs and report whether any ID appears twice.
+Check if two lowercase words have exactly the same letter counts.
+Return two distinct positions whose values total a given budget.
+Partition words into groups with the same letter frequencies.
+Report the k most frequent IDs in an integer stream.
+Design reversible packing for a list of strings including empty strings and delimiters.
+Replace each element by the product of all other elements without division.
+Check the filled cells of a nine-by-nine puzzle for repeated digits in a row, column or three-by-three block.
+Find the longest run of consecutive integer values regardless of their input order.
+Ignore punctuation, spaces and case. Does a message read the same backwards?
+Find two positions in a sorted sequence that sum to a target using constant extra space.
+List distinct value triples with zero sum, using three different positions.
+Choose two vertical lines that bound the largest rectangular volume of water.
+Compute trapped water above a skyline of unit-width columns.
+Choose a buy day and a later sell day for the best nonnegative profit.
+Find the length of the longest contiguous stretch without a repeated character.
+Change at most k letters to maximize the length of a single-letter run.
+Determine whether a consecutive block of the second word rearranges to the first.
+Find the shortest substring containing all requested letters with their required multiplicities.
+Return each maximum as a fixed-width window moves across a list.
+Locate a target in sorted unique values in logarithmic time. Return −1 if absent.
+Search a rectangular matrix whose row-major reading order is sorted.
+Find the smallest integer eating rate that clears all piles in h hours, working on one pile per hour.
+Find the minimum of a rotated strictly increasing list in logarithmic time.
+Return a target’s index in a rotated sorted array of distinct values.
+Store timestamped updates and retrieve the latest value at or before a requested time.
+Find the middle value of two sorted sequences combined, averaging the middle pair for an even length, in logarithmic time.
+Reverse the direction of each next pointer in a chain.
+Splice two increasing linked chains into a single sorted list.
+Determine whether following next pointers eventually revisits the same node.
+Weave the first and last nodes together, then the second and penultimate, continuing inward.
+Remove the node n places from the tail, counting the tail as one.
+Duplicate a list with arbitrary extra pointers so no copy points into the original.
+Add two nonnegative numbers represented by linked decimal digits, least significant first.
+Given n plus one integers from 1 through n with one repeated value, find it without editing the array or using linear storage.
+Build a fixed-capacity key store that discards the least recently accessed key on overflow.
+Merge k sorted linked streams into one ordered chain.
+Reverse consecutive blocks of k nodes while leaving a final short block unchanged.
+Check that round, square and curly brackets close in the correct nested order.
+Design push, pop, peek and minimum operations with constant time per call.
+Evaluate a postfix arithmetic expression with integer division truncating toward zero.
+For each daily reading, count days until a strictly warmer day, or return zero.
+Count groups of cars that reach a destination together when passing is impossible.
+Find the maximum rectangular area under adjacent histogram bars.
+Exchange left and right children at every node.
+Count nodes along the longest root-to-leaf path.
+Count the edges on the longest route between any two tree nodes.
+Verify that child subtree heights differ by at most one everywhere.
+Determine whether two trees match in both shape and values.
+Check whether any rooted subtree matches a given smaller tree exactly.
+Find the deepest shared ancestor of two keys in a binary search tree.
+Group tree values by depth, reading each level from left to right.
+Report the last visible node at each depth when looking from the right.
+Count nodes whose value is at least every value on their path from the root.
+Verify strict search-tree ordering across all descendants.
+Return the kth key in increasing order from a binary search tree.
+Rebuild a tree with distinct values from its preorder and inorder lists.
+Find the highest sum along a nonempty simple path that may start anywhere in the tree.
+Encode and reconstruct a binary tree while preserving missing children.
+Build a dictionary supporting insert, exact membership and prefix lookup.
+Support inserting words and matching patterns where a dot stands for one letter.
+Find all dictionary words on an orthogonal letter grid without reusing a cell in one word.
+Generate every subset of a list of distinct integers.
+List distinct combinations of positive values totaling a target with unlimited reuse.
+List unique target-sum combinations when each input occurrence can be used only once.
+Generate every ordering of distinct items.
+List each different subset exactly once even when values repeat.
+Generate all correctly nested strings of n bracket pairs.
+Trace a word through horizontally or vertically adjacent letters without repeating a cell.
+Split a word in all ways such that every piece is a palindrome.
+Generate possible letter strings for telephone keypad digits 2 through 9.
+Place n queens on an n by n board with no shared row, column or diagonal. List all arrangements.
+After each insertion return the kth largest value seen so far, counting repeats.
+Repeatedly remove the two largest weights and reinsert their positive difference. Report the final weight or zero.
+Select k points nearest the origin by Euclidean distance.
+Select the kth value in descending order without sorting the whole list.
+Schedule unit tasks with at least n intervening slots between equal labels. Minimize total slots including idle time.
+Design a feed with posting, following and unfollowing that returns the ten newest visible posts.
+Maintain the median as new numbers arrive.
+Count orthogonally connected land regions on a binary grid.
+Find the largest number of land cells in any four-directional island.
+Deep-copy a connected graph including cycles and neighbour relationships.
+Fill each open room with the shortest walking distance to any gate, avoiding walls.
+Each minute contamination reaches adjacent fresh cells. Return the time to finish or −1.
+Find cells from which downhill or flat water can reach both the top or left boundary and the bottom or right boundary.
+Change open regions completely cut off from the border into walls.
+Determine whether prerequisite pairs permit completing every course.
+Return any course ordering respecting prerequisites, or an empty list if impossible.
+Check whether a set of undirected edges forms a single tree on n vertices.
+Count disconnected groups of vertices, including isolated vertices.
+Given a tree with an extra edge, return the last edge in input order whose removal restores a tree.
+Transform one word into another by changing a letter at a time through dictionary words. Minimize sequence length.
+Find how long a signal needs to reach all vertices through weighted directed edges, or return −1.
+Use every directed ticket exactly once starting at JFK and produce the lexicographically earliest itinerary.
+Connect all points at minimum total Manhattan distance.
+Minimize the highest elevation on a four-direction path between opposite corners.
+Infer a valid alphabet from sorted words, rejecting contradictions and invalid prefixes.
+Find the cheapest route using at most k intermediate stops.
+Count ways to reach step n with moves of one or two.
+Minimize the fees paid to leave stairs when starting at the first or second position.
+Maximize rewards from nonadjacent positions in a row.
+Choose nonadjacent rewards on a circle where the first and last also conflict.
+Find the longest contiguous text that reads identically in reverse.
+Count all palindromic stretches, including identical text at different positions.
+Count valid decodings of a digit message with letters numbered 1 through 26.
+Find the minimum number of coins needed for an exact amount, allowing repeats.
+Find the largest product of any nonempty consecutive block.
+Decide whether a word can be segmented into reusable dictionary entries.
+Find the length of the longest strictly increasing subsequence.
+Split positive integers into two groups of equal sum if possible.
+Count paths across a rectangle using only right and down moves.
+Find the maximum length of a sequence shared in order by two strings.
+Maximize profit over repeated trades with a mandatory rest day after selling.
+Count unordered ways to form an amount using unlimited copies of each denomination.
+Count assignments of plus and minus signs that produce a given total.
+Determine whether a third string interleaves two others while preserving both internal orders.
+Find the longest strictly increasing path through orthogonal matrix neighbours.
+Count the ways to delete positions in one string to produce a target string.
+Minimize single-character insertions, deletions and substitutions to transform one string into another.
+Choose a removal order maximizing the sum of each removed number times both surviving neighbours, using one outside the boundaries.
+Implement full-string matching for literal characters, dot and a star repeating the preceding token.
+Find the largest sum of any nonempty contiguous block.
+Each value bounds your forward jump. Can you reach the final index?
+Find the fewest forward jumps needed to reach the end under per-index distance limits.
+Find a starting station allowing a complete circular drive with an initially empty tank.
+Partition all cards into equal-sized groups of consecutive ranks.
+Determine whether taking componentwise maxima of selected triples can produce a target triple.
+Partition text into as many blocks as possible without splitting occurrences of any character across blocks.
+Check whether a bracket string can balance if each wildcard becomes an opening, a closing or nothing.
+Add an interval to sorted disjoint ranges and merge overlaps.
+Replace overlapping closed intervals with their union.
+Remove as few intervals as possible so the remaining intervals do not overlap. Touching is allowed.
+Can one person attend every meeting if back-to-back meetings are allowed?
+Compute the peak number of simultaneous meetings.
+For each query point find the length of the shortest inclusive integer interval containing it, or −1.
+Find the lone unpaired integer among pairs using constant extra space.
+Count set bits of an unsigned 32-bit word.
+List the set-bit count for every integer from zero through n.
+Reverse the order of all 32 bits in an unsigned word.
+Find the one missing number among distinct values drawn from zero through n.
+Implement integer addition with bit operations and no arithmetic plus or minus.
+Reverse signed decimal digits and return zero if the result exceeds signed 32-bit range.
+Rotate a square grid clockwise by a quarter turn in place.
+Read rectangular matrix entries clockwise from the outer boundary inward.
+Zero every row and column containing an original zero.
+Repeatedly replace a positive integer by the sum of its squared digits. Decide whether it reaches one.
+Increment a number represented as a most-significant-first list of digits.
+Compute a real base raised to an integer exponent in logarithmic time.
+Multiply nonnegative decimal strings without converting whole inputs to integers.
+Support adding points and counting axis-aligned squares completed by a query point. Count duplicate occurrences separately.

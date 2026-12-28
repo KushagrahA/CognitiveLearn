@@ -1,0 +1,232 @@
+html.liquid {
+  --midnight: #38231c;
+  --cobalt: #9f3b12;
+  --teal: #ac481d;
+  --foam: #9b3512;
+  --ice: #36231b;
+  --peach: #ff9b54;
+  --info: oklch(43% 0.12 46);
+  --positive: oklch(39% 0.09 163);
+  --pending: oklch(42% 0.13 57);
+  --critical: oklch(43% 0.16 25);
+  --depth-0: #e9dbd0;
+  --depth-1: #fffbf5;
+  --depth-2: #f6e7d7;
+  --depth-3: #eac3a2;
+  --glass-edge: #fffcf6e0;
+  --glaze: linear-gradient(145deg, #ffffffbc, #fff7e947), #fff0e34f;
+  --sheen:
+    inset 0 1px 1px #ffffffdf, inset 1px 0 #fff2dfcc, inset -1px 0 #ffd4bd7a,
+    inset 0 -1px 2px #ad603239;
+  --floating: 0 2px 6px #8c4b2811, 0 12px 30px #64281815;
+  --citrus:
+    radial-gradient(ellipse at 75% 115%, #fff5c6cf, transparent 50%),
+    linear-gradient(164deg, #ffc772, #ff8b3c 68%, #ff9c47);
+  --body-face: DM, system-ui, sans-serif;
+  --display-face: Instrument, Georgia, serif;
+  --mono-face: ui-monospace, Menlo, monospace;
+  --one: 4px;
+  --two: 8px;
+  --three: 12px;
+  --four: 16px;
+  --six: 24px;
+  --eight: 32px;
+  --sm: 10px;
+  --md: 16px;
+  --lg: 24px;
+  --round: 999px;
+  --icon: 18px;
+  --quick: 145ms;
+  --slow: 320ms;
+  --spring: 530ms;
+  --ease: cubic-bezier(0.2, 0.78, 0.26, 1);
+  --focus: 3px solid var(--pending);
+}
+html.liquid
+  body
+  :is(
+    .submit,
+    .invite,
+    .ghost,
+    .node,
+    .utilities button,
+    .links a,
+    .steps button,
+    .answers button,
+    .controls button,
+    .tracks button,
+    .mac ~ main button.primary,
+    .oralLink,
+    .mapTools button,
+    .progressButton,
+    .companionOption
+  ) {
+  position: relative;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+html.liquid
+  body
+  :is(
+    .submit,
+    .invite,
+    .ghost,
+    .node,
+    .utilities button,
+    .links a,
+    .steps button,
+    .answers button,
+    .controls button,
+    .tracks button,
+    .mac ~ main button.primary,
+    .oralLink,
+    .mapTools button,
+    .progressButton,
+    .companionOption
+  )::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 60% 100% at var(--water-x, 35%) var(--water-y, 0%),
+      #fffcf445,
+      transparent 85%
+    ),
+    linear-gradient(172deg, #ffffff32 1%, transparent 37% 72%, #ffb5671a);
+  box-shadow: var(--sheen);
+  opacity: 0.44;
+  transition:
+    opacity var(--quick),
+    scale var(--quick) var(--ease);
+  transform-origin: var(--water-x, 50%) var(--water-y, 50%);
+}
+html.liquid
+  body
+  :is(
+    .submit,
+    .invite,
+    .ghost,
+    .utilities button,
+    .mac ~ main button.primary,
+    .oralLink,
+    .controls button,
+    .companionOption
+  )::before {
+  opacity: 0.85;
+}
+html.liquid
+  body
+  :is(
+    .submit,
+    .invite,
+    .ghost,
+    .node,
+    .utilities button,
+    .links a,
+    .steps button,
+    .answers button,
+    .controls button,
+    .tracks button,
+    .mac ~ main button.primary,
+    .oralLink,
+    .mapTools button,
+    .progressButton,
+    .companionOption
+  ):hover::before {
+  opacity: 1;
+}
+html.liquid body .pressed:before {
+  scale: 0.93 0.81;
+  transition-duration: 65ms;
+  box-shadow:
+    inset 0 3px 10px #7f2e1257,
+    inset 0 -2px #ffede0db;
+}
+html.liquid body .swell:before {
+  animation: rebound var(--spring) var(--ease);
+}
+html.liquid body .swell:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at var(--water-x, 50%) var(--water-y, 50%),
+    transparent calc(var(--reach) - 7%),
+    #fff7dfaa var(--reach),
+    transparent calc(var(--reach) + 5%)
+  );
+  animation: ring 0.47s ease-out both;
+}
+@property --reach {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes ring {
+  from {
+    --reach: 2%;
+    opacity: 0.95;
+  }
+  to {
+    --reach: 92%;
+    opacity: 0;
+  }
+}
+@keyframes rebound {
+  0% {
+    scale: 0.94 0.84;
+  }
+  35% {
+    scale: 1.035 1.09;
+  }
+  64% {
+    scale: 0.995 0.98;
+  }
+  100% {
+    scale: 1;
+  }
+}
+html.liquid
+  body
+  :is(
+    .recommend a.submit,
+    .oral .submit,
+    .controls button.play,
+    .mac ~ main button.primary,
+    .mac ~ main a.oralLink
+  ):not(:disabled) {
+  background: var(--citrus);
+  color: #3c1808;
+  border: 1px solid #ffce9e;
+  box-shadow:
+    inset 0 -4px 8px #a0361342,
+    inset 0 2px 2px #fff6dfbd,
+    0 2px 5px #8c380e2f,
+    0 8px 22px #e968203b;
+}
+html.liquid
+  body
+  :is(button, a, input, textarea, select, summary):focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+html.liquid body button:disabled {
+  cursor: default;
+}
+html.liquid body .pressed:disabled:before {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.liquid body .swell:after {
+    display: none;
+  }
+  html.liquid body .swell:before {
+    animation: none;
+  }
+}

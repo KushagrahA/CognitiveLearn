@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  const page = await context.newPage();
   page.setDefaultTimeout(30000);
   await page.goto("http://127.0.0.1:5186/solve/two-sum");
   await page.getByText(/LOCAL RUNNER/).waitFor();
@@ -25,6 +26,61 @@ try {
     assert.ok(data.result.rows.length <= 3);
     assert.ok(!("receipts" in data || "tag" in data));
     console.log(action, expected, data.result.rows.length);
+    const invitation = page.locator(".oralLink");
+    if (expected === "accepted" && action === "Submit") {
+      await invitation.waitFor();
+      const link = await invitation.getAttribute("href");
+      assert.equal(link, "/lab/#oral/accepted-" + id);
+      const newPage = await page.context().newPage();
+      await newPage.goto("http://127.0.0.1:5186" + link);
+      await newPage.getByRole("button", { name: "Begin interview" }).waitFor();
+      assert.equal(await newPage.locator("h1").innerText(), "Two Sum");
+      const home = "http://127.0.0.1:5186/lab/";
+      await newPage.goto(home);
+      await newPage
+        .locator(".summaryRow[href='/solve/two-sum'] strong")
+        .getByText("1", { exact: true })
+        .waitFor({ timeout: 6000 });
+      const outsider = await browser.newPage();
+      await outsider.goto(home);
+      await outsider
+        .locator(".summaryRow[href='/solve/two-sum'] strong")
+        .getByText("0", { exact: true })
+        .waitFor({ timeout: 6000 });
+      await outsider.close();
+      await newPage.close();
+      console.log("Accepted task interview loaded in workspace");
+    } else assert.equal(await invitation.count(), 0);
+    const check = await page.request.post(
+      "http://127.0.0.1:5186/lab/interview",
+      {
+        headers: {
+          Origin: "http://127.0.0.1:5186",
+          "Content-Type": "application/json",
+          "X-CL-Demo": "1",
+        },
+        data: { op: "context", id: "accepted-" + id },
+      },
+    );
+    assert.equal(
+      check.status(),
+      expected === "accepted" && action === "Submit" ? 200 : 400,
+    );
+    if (check.ok())
+      assert.deepEqual(Object.keys(await check.json()).sort(), [
+        "name",
+        "text",
+      ]);
+    const guard = await fetch("http://127.0.0.1:5186/lab/interview", {
+      method: "POST",
+      headers: {
+        Origin: "http://127.0.0.1:5186",
+        "Content-Type": "application/json",
+        "X-CL-Demo": "1",
+      },
+      body: JSON.stringify({ op: "context", id: "accepted-" + id }),
+    });
+    assert.equal(guard.status, 400);
     return data.result;
   }
   const code = `#include <bits/stdc++.h>

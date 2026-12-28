@@ -27,3 +27,5 @@ identity.txt
 *.crt
 *.db
 *.agekey
+
+.wrangler/

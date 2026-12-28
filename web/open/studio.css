@@ -1,0 +1,785 @@
+@font-face {
+  font-family: DM;
+  src: url("/lab/ui.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url("/lab/display-normal.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url("/lab/display-italic.woff2");
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --ink: #fffaf4;
+  --mint: #933714;
+  --soft: #694c40;
+  --line: #694c40;
+}
+body {
+  background:
+    radial-gradient(ellipse 75vw 480px at 68% 0, #f1e5dc, transparent),
+    var(--ink);
+  font-family: DM, system-ui, sans-serif;
+  overflow-x: clip;
+}
+.wrap {
+  width: min(1216px, 91%);
+}
+header {
+  position: relative;
+  z-index: 4;
+  background: #f5e8db80;
+  border-color: var(--line);
+}
+body:has(.summit) header {
+  background: linear-gradient(#f5e8dba8, transparent);
+  border: none;
+}
+header .wrap {
+  height: 82px;
+  gap: 12px;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.95px;
+  font-weight: 650;
+}
+.brand svg {
+  width: 31px;
+}
+.links,
+.utilities,
+.mapTools,
+.summaryRow,
+.health,
+.toolLine,
+.heroActions,
+.ghost,
+.feature small,
+.feature a,
+.eyebrow,
+.guide li,
+.mapTools button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.links {
+  margin: auto;
+  gap: 3px;
+  background: #f5e8db8a;
+  backdrop-filter: blur(20px);
+  border: 1px solid #fffdfaaf;
+  padding: 5px;
+  border-radius: 30px;
+  font-weight: 530;
+  font-size: 14px;
+  color: #321e19;
+}
+.links a {
+  padding: 8px 15px;
+  border-radius: 30px;
+  gap: 7px;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.links a[aria-current] {
+  background: #fffaf71c;
+  color: #321e19;
+  box-shadow: inset 0 0 0 1px #71341320;
+}
+.links b {
+  background: #fffaf724;
+  color: #694c40;
+  font-size: 11px;
+}
+.links svg,
+.utilities svg {
+  width: 17px;
+  height: 17px;
+}
+.utilities button,
+.mapTools button {
+  height: 38px;
+  padding: 0 10px;
+  background: #f5e8db66;
+  border: 1px solid #fffdfaaf;
+  color: #35241c;
+  border-radius: 22px;
+}
+.utilities kbd {
+  font: 500 12px DM;
+  opacity: 0.8;
+}
+.utilities button:hover,
+.links a:hover,
+.ghost:hover,
+.mapTools button:hover {
+  background: #fffaf720;
+  color: #35241c;
+}
+.summit {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(330px, 39vh, 440px);
+  padding: 30px 0 54px;
+}
+.scenery {
+  position: absolute;
+  top: -82px;
+  bottom: -94px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent 58%, #f5e8db55 74%, var(--ink) 99%),
+    linear-gradient(90deg, #f5e8dba1, transparent 65%),
+    url("/lab/northern-lake.png") 58% 64% / cover;
+}
+.scenery canvas {
+  width: 100%;
+  height: 85%;
+}
+.summitCopy {
+  animation: arrive 0.55s ease-out;
+}
+.eyebrow,
+.feature small {
+  font-weight: 650;
+  color: #694c40;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.eyebrow i,
+.health i {
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #f7d2b4;
+}
+.eyebrow i,
+.health i.good {
+  background: var(--mint);
+  box-shadow: 0 0 12px #713413ac;
+}
+.summit h1,
+.maphero h1 {
+  font:
+    400 clamp(76px, 8.3vw, 119px)/1.06 Instrument,
+    serif;
+  letter-spacing: -0.038em;
+  margin: 12px 0;
+  color: #321e19;
+}
+.summit em {
+  font-weight: 400;
+  color: #694c40;
+}
+.summit p {
+  font-size: clamp(16px, 1.23vw, 19px);
+  line-height: 1.5;
+  max-width: 440px;
+  text-wrap: pretty;
+  color: #694c40;
+  margin: 0;
+}
+.heroActions {
+  margin-top: 25px;
+  gap: 13px;
+}
+.recommend {
+  background: none;
+}
+.recommend .submit,
+.ghost,
+.feature a {
+  border-radius: 100px;
+  display: inline-flex;
+  width: auto;
+  justify-content: center;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  height: 47px;
+  font-weight: 630;
+  padding: 0 21px;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.ghost {
+  backdrop-filter: blur(16px);
+  background: #fffaf70f;
+  border: 1px solid #fffdfaaf;
+  color: #35241c;
+}
+.ghost svg,
+.recommend svg,
+.feature a svg,
+.feature small svg {
+  width: 18px;
+  height: 18px;
+}
+.recommend .submit {
+  background: linear-gradient(120deg, #f7d2b4, #ffb272);
+  color: #321e19;
+  box-shadow: 0 6px 32px #71341327;
+}
+.recommend .submit:hover,
+.ghost:hover,
+.feature a:hover {
+  transform: translateY(-2px);
+}
+.recommend .submit:hover {
+  box-shadow: 0 8px 36px #71341358;
+}
+.road {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) 344px;
+}
+article,
+aside,
+dialog,
+.mapcard {
+  border-color: #88655047;
+  background: linear-gradient(130deg, #fffaf4, #fffaf4);
+  border-radius: 22px;
+  box-shadow: 0 15px 40px #71341326;
+}
+.mapcard,
+.side aside {
+  background: linear-gradient(115deg, #f5e8dbf2, #f5e8dbf5);
+  backdrop-filter: blur(18px);
+}
+.mapcard .bar {
+  padding: 16px 24px;
+}
+.mapTools button {
+  height: 32px;
+  padding: 0 8px;
+}
+.mapTools button svg,
+.summaryRow svg,
+.health svg,
+.toolLine svg {
+  width: 16px;
+  height: 16px;
+}
+.mapgrid {
+  height: clamp(535px, 63vh, 665px);
+  background:
+    radial-gradient(#fffaf72c 0.85px, transparent 1px) center/20px 20px,
+    radial-gradient(ellipse at 50% 10%, #f5e8db38, transparent 40%),
+    radial-gradient(ellipse at 30% 60%, #f5e8db44, transparent 75%),
+    #f5e8db7d;
+}
+.mapgrid > svg path {
+  stroke: #bfa494;
+  stroke-width: 1.6;
+}
+.mapgrid > svg .lit {
+  stroke-dasharray: 5 4;
+  animation: flow 1.4s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.node {
+  background: linear-gradient(140deg, #f1e5dc, #fffaf4);
+  border-color: #88655047;
+  box-shadow:
+    inset 0 1px #ffffff0a,
+    0 7px 15px #71341361;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  border-radius: 14px;
+}
+.node.current,
+.node.complete {
+  background: linear-gradient(120deg, #f1e5dc, #f1e5dc);
+  box-shadow:
+    0 0 26px #71341322,
+    inset 0 1px #ffffff20;
+}
+.node:hover {
+  box-shadow: 0 8px 28px #71341330;
+  border-color: var(--mint);
+}
+.mapgrid.compact {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  padding: 12px;
+  gap: 7px;
+}
+.compact > svg,
+.compact .segments {
+  display: none;
+}
+.compact .node {
+  width: 100%;
+  max-width: none;
+  justify-content: flex-start;
+  flex-direction: row;
+  padding: 0 18px;
+  height: 48px;
+  font-size: 15px;
+}
+.compact small {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.metrics {
+  margin: 16px 0;
+}
+.metrics circle {
+  stroke: #bfa494;
+}
+.metrics circle + circle {
+  stroke: var(--mint);
+}
+.summaryRow,
+.health,
+.toolLine {
+  font-size: 14px;
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+  min-height: 45px;
+  gap: 8px;
+}
+.summaryRow strong,
+.health svg,
+.toolLine b {
+  margin-left: auto;
+}
+.summaryRow svg:first-child {
+  color: #694c40;
+}
+.summaryRow:hover,
+.health:hover {
+  color: var(--mint);
+}
+.health {
+  width: 100%;
+  color: #694c40;
+  padding: 15px 0 0;
+  font-size: 13px;
+  min-height: 0;
+}
+.side .feature {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 95% 30%, #f5e8db82, transparent 50%),
+    linear-gradient(140deg, #f7d2b4, #fffaf4);
+}
+.feature h2 {
+  font: 400 37px/1 Instrument;
+  letter-spacing: -0.02em;
+  margin: 16px 0 0;
+}
+.feature a {
+  color: var(--mint);
+  padding: 0;
+  height: auto;
+}
+.spirit {
+  width: 152px;
+  filter: drop-shadow(0 7px 20px #71341335);
+  animation: bob 5s ease-in-out infinite;
+  transition: rotate 0.3s;
+}
+.feature .spirit {
+  position: absolute;
+  right: 5px;
+  top: 8px;
+  width: 43%;
+}
+.spirit:hover {
+  rotate: -13deg;
+}
+.eyes {
+  transform-origin: center;
+  animation: blink 6s infinite;
+  transform-box: fill-box;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes blink {
+  0%,
+  42%,
+  46%,
+  100% {
+    transform: scaleY(1);
+  }
+  44% {
+    transform: scaleY(0.09);
+  }
+}
+dialog {
+  margin: auto;
+  overscroll-behavior: contain;
+  max-height: 86dvh;
+  overflow: auto;
+  color: #321e19;
+}
+dialog::backdrop {
+  background: #f5e8dbba;
+  backdrop-filter: blur(8px);
+}
+.jumpBox {
+  width: min(560px, 92%);
+  padding: 0;
+}
+.jumpBox label,
+.hits a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+}
+.jumpBox input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: #35241c;
+}
+.jumpBox label {
+  border-bottom: 1px solid var(--line);
+}
+.jumpBox small {
+  display: block;
+  font-size: 12px;
+  font-weight: 450;
+}
+.jumpBox > div > small {
+  padding: 14px 18px;
+}
+.hits {
+  overflow: auto;
+  max-height: 52dvh;
+  padding: 6px;
+}
+.hits a {
+  border-radius: 11px;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+.hits .picked,
+.hits a:hover {
+  background: #f1e5dc;
+}
+.hits p {
+  padding: 12px;
+}
+.toolsBox .bar {
+  padding: 0 0 16px;
+}
+.toolLine svg {
+  color: var(--mint);
+}
+.toolsBox p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.toolsBox .ghost {
+  font-size: 14px;
+  height: 40px;
+}
+.maphero h1 {
+  font-size: clamp(46px, 5vw, 78px);
+}
+.maphero h1 span {
+  font-style: italic;
+  padding-right: 0.1em;
+}
+.oral .setup {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  max-width: 1120px;
+}
+.oral .guide {
+  border: none;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at top, #f5e8db82, transparent 55%), #f1e5dc;
+  text-align: center;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.guide ol {
+  padding: 0;
+  width: min(230px, 100%);
+  margin: 12px auto 20px;
+}
+.guide li {
+  font-size: 15px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.guide b {
+  color: var(--mint);
+  font: 500 13px monospace;
+}
+.guide .ghost {
+  height: 40px;
+  font-size: 14px;
+}
+.guide span {
+  margin: 8px auto 0;
+}
+.oral .setup .submit,
+.oral .exchange .submit,
+.invite {
+  border-radius: 24px;
+}
+@media (max-width: 1120px) {
+  .links a {
+    padding: 7px 10px;
+  }
+  .links b,
+  .utilities kbd {
+    display: none;
+  }
+  .road {
+    grid-template-columns: minmax(0, 1fr) 306px;
+  }
+  .side aside {
+    padding: 18px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+}
+@media (max-width: 950px) {
+  .links svg {
+    display: none;
+  }
+  .links a {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .summit p {
+    max-width: 375px;
+  }
+}
+@media (max-width: 860px) {
+  .road {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .oral .setup {
+    grid-template-columns: 1fr;
+  }
+  .guide .spirit {
+    width: 118px;
+  }
+  .utilities {
+    gap: 5px;
+  }
+  .links a {
+    padding: 8px 6px;
+  }
+}
+@media (max-width: 805px) {
+  header .wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    height: auto;
+    padding: 14px 0 0;
+  }
+  .links {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+    justify-content: space-around;
+    gap: 0;
+    overflow: auto;
+  }
+  .scenery {
+    top: -126px;
+    bottom: -50px;
+    background-position: 62% 58%;
+  }
+  .summit {
+    padding: 38px 0 40px;
+    min-height: 0;
+  }
+  .summit h1 {
+    font-size: clamp(57px, 11vw, 80px);
+  }
+}
+@media (max-width: 690px) {
+  .links a {
+    font-size: clamp(11px, 2.97vw, 14px);
+    padding: 8px 4px;
+    gap: 0;
+  }
+  .links {
+    padding: 3px;
+  }
+  .summit p {
+    font-size: 15px;
+    max-width: 300px;
+    color: #321e19;
+  }
+  .scenery {
+    background-image:
+      linear-gradient(transparent 40%, #f5e8db55 62%, var(--ink) 95%),
+      linear-gradient(90deg, #f5e8dbcf, transparent 120%),
+      url("/lab/northern-lake.png");
+    background-position: 69% center;
+  }
+  .heroActions {
+    gap: 9px;
+    margin-top: 19px;
+  }
+  .recommend .submit,
+  .heroActions .ghost {
+    padding: 0 13px;
+    font-size: 13px;
+    height: 42px;
+    gap: 7px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  .mapcard .bar {
+    padding: 13px;
+  }
+  .mapcard h2 {
+    font-size: 17px;
+  }
+  .mapTools {
+    gap: 5px;
+  }
+  .mapTools small {
+    font-size: 11px;
+  }
+  .side {
+    grid-template-columns: 1fr;
+  }
+  .side aside {
+    padding: 24px;
+  }
+  .feature .spirit {
+    width: 135px;
+  }
+  .compact .node {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+  .compact .node > div {
+    width: auto;
+  }
+  .compact small {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .heroActions .ghost svg,
+  .mapcard .bar h2 svg {
+    display: none;
+  }
+  .heroActions .ghost,
+  .recommend .submit {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .links a {
+    font-size: 10px;
+  }
+  .links a svg {
+    display: none;
+  }
+  .mapTools small {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 860px) {
+  .side {
+    grid-row: auto;
+  }
+  .mapcard {
+    grid-row: 1;
+  }
+}
+@media (max-width: 690px) {
+  .summitCopy {
+    text-shadow: 0 1px 12px #71341320;
+  }
+  .scenery {
+    background-image:
+      linear-gradient(transparent 22%, #f5e8db55 55%, var(--ink) 95%),
+      linear-gradient(90deg, #f5e8dbc7, transparent 125%),
+      url("/lab/northern-lake.png");
+  }
+}
+.scratch .clearDraft {
+  background: transparent;
+  color: var(--soft);
+  padding: 6px 0;
+  font-size: 14px;
+  margin-left: auto;
+}
+.scratch .clearDraft:hover {
+  color: #923124;
+}
+.gradeDots {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.gradeDots i {
+  width: 12px;
+  height: 8px;
+  border-radius: 3px;
+  background: #f7d2b4;
+}
+.gradeDots .filled {
+  background: var(--mint);
+}

@@ -1,0 +1,452 @@
+body:has(header.mac) {
+  background:
+    radial-gradient(ellipse at 15% 0%, #15396b, transparent 53%), #06132a;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #e5fff5;
+}
+header.mac {
+  background: #07162f;
+  color: #bbcee8;
+  border-color: #233e63;
+}
+.mac strong {
+  color: #ecf5ff;
+  white-space: nowrap;
+}
+.mac strong svg,
+.mac .workspaceLinks a:hover {
+  color: #73d9c2;
+}
+.workspaceLinks {
+  display: flex;
+  gap: 18px;
+  padding-left: 24px;
+}
+.workspaceLinks a {
+  color: #c1d5ee;
+  font-size: 14px;
+  text-decoration: none;
+}
+.mac ~ main {
+  gap: 0;
+}
+.mac ~ main :is(aside, article, .results) {
+  background: #0b1c38;
+  border-color: #294467;
+  box-shadow: 0 10px 26px #030e2629;
+}
+.mac ~ main aside {
+  background: linear-gradient(150deg, #13345e, #0b1c38 35%);
+  scrollbar-color: #325280 transparent;
+}
+.mac ~ main :is(p, .skillLine, small, .tipSource) {
+  color: #b9cce5;
+}
+.mac ~ main h1 {
+  font-weight: 550;
+  color: #f3faff;
+}
+.mac
+  ~ main
+  :is(
+    .sample,
+    .taskPicker,
+    figure,
+    .entry,
+    .diagnostic,
+    .feedback,
+    .routeNote,
+    .guideCard
+  ) {
+  background: #0a1831;
+  border: 1px solid #2a486c;
+  color: #cfdef4;
+}
+.mac ~ main figure {
+  background:
+    radial-gradient(ellipse at 50% 20%, #184273, transparent), #071a3d;
+}
+.mac ~ main .array div {
+  color: #b2c7df;
+}
+.mac ~ main .array b {
+  background: #174ea6;
+  color: white;
+}
+.mac ~ main .array div:nth-child(-n + 2) b,
+.mac ~ main button.primary {
+  background: #73d9c2;
+  color: #071a3d;
+}
+.mac ~ main :is(.pass, a, .pill, .results small.live) {
+  color: #73d9c2;
+}
+.mac ~ main :is(.pill, .results small.live) {
+  background: #104346;
+}
+.mac ~ main .fail {
+  color: #ffaf94;
+}
+.mac ~ main :is(button, select),
+header.mac > button,
+.mac ~ nav button {
+  background: #152e52;
+  color: #d0e4ff;
+  border-color: #30517b;
+}
+.mac ~ main button:hover,
+header.mac > button:hover,
+.mac ~ nav button[aria-pressed="true"] {
+  background: #1b487a;
+  color: white;
+}
+.mac ~ main :is(.editor, textarea) {
+  background: #07162f;
+}
+.mac ~ main .bar,
+.mac ~ main footer {
+  padding-block: 13px;
+}
+.mac ~ main .guided .guideCard :is(h3, p, small, .guideNote) {
+  color: #d6e9ff;
+}
+.mac ~ main .guided .walkCanvas {
+  color: #163e36;
+}
+.mac ~ main .guided button[aria-pressed="true"] {
+  background: #174ea6;
+  color: white;
+}
+.mac ~ main .guided .guideCard pre {
+  background: #07162f;
+  color: #73d9c2;
+}
+.mac ~ main .sample {
+  gap: 20px;
+  overflow-wrap: anywhere;
+}
+.mac ~ main .sample pre {
+  white-space: pre-wrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mac ~ main .array div:nth-child(-n + 2) b,
+  .mac ~ main .results h3,
+  .mac ~ main .sample {
+    animation: appear-cl 0.42s ease both;
+  }
+  .mac ~ main .array div:nth-child(2) b {
+    animation-delay: 0.28s;
+  }
+  .mac ~ main button {
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .mac ~ main button:active {
+    transform: scale(0.96);
+  }
+  @keyframes appear-cl {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 940px) {
+  .workspaceLinks {
+    padding-left: 8px;
+    gap: 10px;
+  }
+  .workspaceLinks a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .workspaceLinks a:first-child {
+    display: none;
+  }
+  .mac strong {
+    font-size: 0;
+    gap: 0;
+  }
+  header.mac > button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .mac .progressButton ~ button {
+    margin-left: 3px;
+  }
+}
+.mac ~ main a.oralLink {
+  display: block;
+  width: fit-content;
+  border-radius: 9px;
+  background: #73d9c2;
+  color: #071a3d;
+  font-weight: 600;
+  margin: 14px 0;
+  padding: 12px 18px;
+  text-decoration: none;
+}
+.mac ~ main code,
+.mac ~ main .sample code,
+.mac ~ main :not(pre) > code {
+  background: #132e49;
+  color: #acf5e8;
+  border: 1px solid #315373;
+  border-radius: 5px;
+  padding: 2px 5px;
+  font:
+    500 0.93em ui-monospace,
+    monospace;
+}
+.mac ~ main .pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+}
+.mac ~ main :is(h1, h2, h3) {
+  line-height: 1.22;
+}
+.mac ~ main .results :is(pre, code) {
+  color: #e6f6ff;
+  background: #0a192e;
+}
+@font-face {
+  font-family: LabSans;
+  src: url("/lab/ui.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body:has(header.mac) {
+  font-family: LabSans, system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 25% 0%, #0c3152, transparent 54%), #060e1d;
+}
+header.mac {
+  background: #061122cc;
+}
+.mac .workspaceLinks {
+  margin-left: 20px;
+  padding: 6px 16px;
+  border: 1px solid #94c7ff45;
+  border-radius: 30px;
+  background: #0817299e;
+}
+.mac ~ main :is(aside, article, .results) {
+  border-radius: 17px;
+  border-color: #96cfff2b;
+  background: linear-gradient(135deg, #101f39, #0b182d);
+}
+.mac ~ main button,
+.mac ~ main a.oralLink,
+header.mac button {
+  border-radius: 22px;
+}
+.mac ~ main h1 {
+  font-weight: 620;
+  letter-spacing: -0.04em;
+}
+@media (max-width: 750px) {
+  header.mac .workspaceLinks {
+    margin: 0;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 740px) {
+  header.mac > strong {
+    font-size: 0;
+    min-width: 24px;
+    gap: 0;
+  }
+  header.mac > strong svg {
+    display: block;
+    height: 23px;
+    width: 23px;
+  }
+  header.mac .workspaceLinks {
+    margin-inline: 5px;
+  }
+}
+/* Glass workbench, with a matte reading surface for the editor. */
+body:has(header.mac) {
+  background:
+    radial-gradient(
+      ellipse 360px 305px at 93% -7%,
+      #ffcb7a,
+      #ef6a25 40%,
+      transparent 70%
+    ),
+    linear-gradient(145deg, #e1d9cd, #f0e3d6 44%, #dac7b9) fixed;
+  color: #362219;
+}
+header.mac,
+.mac ~ main :is(aside, article, .results),
+.mac ~ nav {
+  background: linear-gradient(140deg, #fffaf3db, #fffcf2a1);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--cast, 0 7px 28px #84421012);
+  border-color: #fff8e9ef;
+  color: #362219;
+}
+.mac strong,
+.mac .workspaceLinks a,
+.mac
+  ~ main
+  :is(h1, h2, h3, p, small, .skillLine, .tipSource, footer, .bar, .results b) {
+  color: #4d3022;
+}
+.mac strong svg,
+.mac .workspaceLinks a:hover,
+.mac ~ main :is(a, .pill, .results small.live) {
+  color: #993608;
+}
+.mac ~ main :is(.pill, .results small.live) {
+  background: #ffdeb8;
+}
+.mac .workspaceLinks,
+.mac
+  ~ main
+  :is(
+    .sample,
+    .taskPicker,
+    figure,
+    .entry,
+    .diagnostic,
+    .feedback,
+    .routeNote,
+    .guideCard
+  ),
+.mac ~ main button,
+.mac ~ nav button,
+header.mac button {
+  background: #fffcf7b8;
+  border: 1px solid #fff9ee;
+  color: #442519;
+  box-shadow: var(--sheen);
+}
+.mac ~ main :is(aside, article) {
+  scrollbar-color: #c8aa95 transparent;
+}
+.mac ~ main .array div,
+.mac ~ main .guided .guideCard :is(h3, p, small, .guideNote) {
+  color: #603a22;
+}
+.mac ~ main .array b,
+.mac ~ main .guided button[aria-pressed="true"] {
+  background: #7e3923;
+  color: #fff9ec;
+}
+.mac ~ main .array div:nth-child(-n + 2) b,
+.mac ~ main button.primary {
+  background: var(--citrus);
+  color: #402010;
+}
+.mac ~ main :is(.pass, .results .pass) {
+  color: #106341;
+}
+.mac ~ main :is(.fail, .results .fail) {
+  color: #9b251f;
+}
+.mac ~ main :is(.editor, textarea) {
+  background: #fffaf4;
+  color: #332219;
+}
+.mac
+  ~ main
+  :is(.results pre, .results code, .sample code, .guided .guideCard pre),
+.mac ~ main :not(pre) > code {
+  color: #5d2913;
+  background: #ffedda;
+  border-color: #e7c2a8;
+}
+.mac ~ main button:hover,
+header.mac button:hover,
+.mac ~ nav button[aria-pressed="true"] {
+  background: #ffd4a8;
+  color: #57220c;
+}
+.mac ~ main :is(footer, .bar) {
+  border-color: #d9c5b552;
+}
+.mac .rightTools {
+  margin-left: auto;
+}
+.mac ~ main .exerciseMeta,
+.mac ~ main .practiceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 22px;
+  font-size: 13px;
+}
+.mac ~ main .practiceActions a,
+.mac ~ main footer a {
+  color: #84360c;
+  font-weight: 600;
+}
+.mac ~ main .listAddition {
+  display: grid;
+  gap: 8px;
+  padding: 20px 24px;
+}
+.mac ~ main .listAddition div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #a45730;
+}
+.mac ~ main .listAddition div > span:first-child {
+  width: 20px;
+}
+.mac ~ main .listAddition b {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #643017;
+  border-radius: 14px;
+  background: #ffe2bc;
+}
+.mac ~ main .listAddition div:last-child b {
+  background: var(--citrus);
+}
+.mac ~ main .caseGrid {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.mac ~ main .caseGrid > * {
+  min-width: 0;
+}
+.mac ~ main .caseGrid textarea {
+  display: block;
+  resize: vertical;
+  border: 1px solid #dabda4;
+  border-radius: 10px;
+  margin-top: 4px;
+  padding: 10px;
+  height: auto;
+  min-height: 72px;
+}
+.mac ~ main :is(section, article, .editor) {
+  min-width: 0;
+}
+.mac ~ main aside h1 {
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+.mac ~ main .coach summary {
+  cursor: pointer;
+  margin: 15px 0;
+  color: #913809;
+}
+@media (max-width: 800px) {
+  .mac ~ main .caseGrid {
+    grid-template-columns: 1fr;
+  }
+}

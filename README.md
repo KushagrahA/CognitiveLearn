@@ -2,6 +2,10 @@
 
 Private classroom source for adaptive C++17 practice. Keep this repository private. It contains hidden grading fixtures and reference solutions.
 
+## Private Mac presentation
+
+On a fresh clone, follow [Mac setup](docs/MAC-DEMO.md#reproduce-on-another-mac) and then double-click **Start CognitiveLearn.command**. Open **Problems** to start coding directly in any of the 230 split workspaces. Run your code locally on all 230 entries and submit against hidden cases on the 60 graded exercises. The local lab includes the DSA roadmap, problem library, 150 additional drills and optional English solution interviews with Qwen3 4B, Kokoro and Whisper. [Interview design and verification](docs/INTERVIEW-PLAN.md) explains the boundaries. This feature runs only in the local development workspace.
+
 ## DSA classroom
 
 The React client in `web/` and FastAPI service in `api/` support 60 practice problems and 20 reassessments in the main bank. The private pilot uses an isolated remote judge. Enrollment stays closed until separately authorized.
