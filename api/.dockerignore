@@ -1,0 +1,11 @@
+**
+!*.py
+!requirements.lock
+!alembic.ini
+!migrations/
+!migrations/**/*.py
+!migrations/*.py
+test*.py
+check*.py
+!check_remote.py
+!quality_baseline.json

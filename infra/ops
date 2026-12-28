@@ -1,0 +1,340 @@
+#!/usr/bin/env python3
+"""Local operations for the private pilot. Only the disposable DB accepts writes."""
+
+import fcntl, json, os, subprocess, sys, time, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = ROOT / "private"
+OUT = PRIVATE / "operations"
+KEY = PRIVATE / "recovery" / "identity.txt"
+LIVE = "cognitive-pilot-db-1"
+MANIFEST = """SELECT json_build_object(
+'revision',(select version_num from alembic_version),
+'members',(select count(*) from class_members),
+'workspaces',(select count(*) from workspaces),
+'studies',(select count(*) from studies),
+'windows',(select count(*) from review_windows),
+'learning',(select count(*) from learning),
+'feedback',(select count(*) from feedback),
+'events',(select json_agg(row_to_json(t) order by event) from (select event,count(*) from class_audit group by event)t),
+'results',(select json_agg(row_to_json(t) order by version,status,verdict) from
+(select version,status,result->>'verdict' verdict,count(*) from attempts group by 1,2,3)t))"""
+
+
+def run(*args, data=b"", timeout=120):
+    return subprocess.run(
+        args,
+        input=data,
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        timeout=timeout,
+    ).stdout
+
+
+def sql(db, stmt):
+    if db == LIVE:
+        stmt = "BEGIN READ ONLY; " + stmt + "; COMMIT"
+    return run(
+        "docker",
+        "exec",
+        "-i",
+        db,
+        "psql",
+        "-XqAt",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-U",
+        "postgres",
+        "-d",
+        "classroom",
+        data=stmt.encode(),
+    ).strip()
+
+
+def save(path, data):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        tmp.write(data)
+    os.replace(tmp.name, path)
+
+
+def latest():
+    return max(OUT.glob("pilot-*.age"), default=None)
+
+
+def identity():
+    if KEY.is_symlink() or KEY.stat().st_mode & 0o077:
+        raise PermissionError
+    return run("age-keygen", "-y", str(KEY)).decode().strip()
+
+
+def backup():
+    KEY.parent.mkdir(mode=0o700, exist_ok=True)
+    if not KEY.exists():
+        if latest():
+            raise FileNotFoundError
+        run("age-keygen", "-o", str(KEY))
+    public = identity()
+    before = sql(LIVE, MANIFEST)
+    dump = run(
+        "docker",
+        "exec",
+        LIVE,
+        "pg_dump",
+        "-Fc",
+        "--no-acl",
+        "--no-owner",
+        "-U",
+        "postgres",
+        "classroom",
+    )
+    if not dump.startswith(b"PGDMP") or sql(LIVE, MANIFEST) != before:
+        raise RuntimeError
+    cipher = run("age", "-r", public, data=before + b"\n" + dump)
+    if decrypt(cipher) != before + b"\n" + dump:
+        raise ValueError
+    save(OUT / f"pilot-{time.time_ns()}.age", cipher)
+
+
+def decrypt(cipher):
+    identity()
+    return run("age", "-d", "-i", str(KEY), data=cipher)
+
+
+def drill():
+    start = time.monotonic()
+    path = latest()
+    manifest, dump = decrypt(path.read_bytes()).split(b"\n", 1)
+    image = run("docker", "inspect", "--format", "{{.Image}}", LIVE).decode().strip()
+    cid = (
+        run(
+            "docker",
+            "run",
+            "--rm",
+            "-d",
+            "--network",
+            "none",
+            "--memory",
+            "1g",
+            "--tmpfs",
+            "/var/lib/postgresql/data:size=512m",
+            "-e",
+            "POSTGRES_HOST_AUTH_METHOD=trust",
+            "-e",
+            "POSTGRES_DB=classroom",
+            image,
+        )
+        .decode()
+        .strip()
+    )
+    try:
+        for _ in range(50):
+            try:
+                run(
+                    "docker",
+                    "exec",
+                    cid,
+                    "pg_isready",
+                    "-h",
+                    "127.0.0.1",
+                    "-U",
+                    "postgres",
+                    "-d",
+                    "classroom",
+                )
+                break
+            except subprocess.CalledProcessError:
+                time.sleep(0.3)
+        run(
+            "docker",
+            "exec",
+            "-i",
+            cid,
+            "pg_restore",
+            "--exit-on-error",
+            "--no-owner",
+            "--no-acl",
+            "-U",
+            "postgres",
+            "-d",
+            "classroom",
+            data=dump,
+        )
+        if json.loads(sql(cid, MANIFEST)) != json.loads(manifest):
+            raise ValueError
+        # Fail closed even when later revocations cannot be reconstructed.
+        quarantined = sql(
+            cid,
+            """BEGIN;
+        DELETE FROM auth_refresh; DELETE FROM auth_families; DELETE FROM review_windows;
+        UPDATE class_members SET shared=NULL,research=NULL,suggestion=NULL,complexity_since=NULL,
+          revoked=extract(epoch from now()), invitation=NULL,password_hash=NULL;
+        SELECT NOT EXISTS(SELECT FROM class_members WHERE revoked IS NULL OR research IS NOT NULL OR shared IS NOT NULL OR invitation IS NOT NULL OR password_hash IS NOT NULL)
+        AND NOT EXISTS(SELECT FROM review_windows) AND NOT EXISTS(SELECT FROM auth_families);
+        COMMIT;""",
+        )
+        if quarantined != b"t":
+            raise ValueError
+    finally:
+        run("docker", "rm", "-f", cid)
+    result = dict(
+        at=time.time(),
+        seconds=round(time.monotonic() - start, 2),
+        snapshot=path.name,
+        verified=True,
+    )
+    save(OUT / "restore.json", json.dumps(result).encode())
+    return result
+
+
+def read(name):
+    path = OUT / name
+    return json.loads(path.read_bytes()) if path.exists() else {}
+
+
+def probe():
+    import ipaddress
+
+    pilot = PRIVATE / "pilot"
+    ip = ipaddress.IPv4Address(
+        (pilot / "config.env").read_text().splitlines()[0].split("=")[1]
+    )
+    if not ip.is_private:
+        raise ValueError
+    status, elapsed = run(
+        "/usr/bin/curl",
+        "-q",
+        "--noproxy",
+        "*",
+        "--max-time",
+        "5",
+        "--cacert",
+        str(pilot / "Pilot-CA.crt"),
+        "-so",
+        "/dev/null",
+        "-w",
+        "%{http_code} %{time_total}",
+        f"https://{ip}:8443/api/v1/classes/desk",
+    ).split()
+    if status != b"401":
+        raise ValueError
+    return round(float(elapsed) * 1000, 1)
+
+
+def check():
+    import math
+
+    old = read("health.json")
+    now = time.time()
+    age, n, fail = json.loads(
+        sql(
+            LIVE,
+            """SELECT json_build_array(
+    (select coalesce(extract(epoch from now())-min(created),0) from attempts where status='queued'),
+    count(*),count(*) filter(where result->>'verdict'='infrastructure_error'))
+    from (select result from attempts where kind='submit' and status='completed' order by created desc limit 100)t""",
+        )
+    )
+    alerts = []
+    since = None
+    if age > 60:
+        since = (old.get("since") if 0 <= now - old.get("at", 0) < 100 else None) or now
+        if now - since >= 300:
+            alerts.append("queue")
+    if n and fail / n > 0.02:
+        alerts.append("infrastructure")
+    try:
+        if (
+            run(
+                "docker",
+                "exec",
+                "cognitive-pilot-api-1",
+                "python",
+                "-c",
+                "from store import runner_ready; print(runner_ready())",
+            ).strip()
+            != b"True"
+        ):
+            alerts.append("workers")
+    except subprocess.SubprocessError:
+        alerts.append("workers")
+    if (PRIVATE / "pilot" / "remote.enabled").exists():
+        try:
+            run(
+                "docker",
+                "exec",
+                "cognitive-pilot-judge-1",
+                "python",
+                "-c",
+                "from remote_judge import check_profile; check_profile()",
+                timeout=12,
+            )
+        except subprocess.SubprocessError:
+            alerts.append("judge_profile")
+    samples = old.get("samples", [])[-19:] if now - old.get("at", 0) < 100 else []
+    try:
+        samples.append(probe())
+    except Exception:
+        alerts.append("https_or_auth")
+    p95 = sorted(samples)[math.ceil(len(samples) * 0.95) - 1] if samples else None
+    if p95 is not None and p95 >= 500:
+        alerts.append("read_latency")
+    if not latest() or now - latest().stat().st_mtime > 86400:
+        alerts.append("backup")
+    restored = read("restore.json")
+    if now - restored.get("at", 0) > 30 * 86400 or restored.get("seconds", 0) > 14400:
+        alerts.append("restore")
+    return dict(
+        at=now,
+        alerts=alerts,
+        queue_seconds=round(age, 1),
+        since=since,
+        submits=n,
+        infra_failures=fail,
+        partial=n < 100,
+        samples=samples,
+        probe_p95_ms=p95,
+    )
+
+
+def main(cmd):
+    os.umask(0o077)
+    OUT.mkdir(exist_ok=True, parents=True, mode=0o700)
+    with (OUT / "lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if cmd == "backup":
+            backup()
+            print("Encrypted and verified")
+            return
+        if cmd == "drill":
+            print(json.dumps(drill()))
+            return
+        if cmd not in ("tick", "check"):
+            raise ValueError
+        failures = []
+        if cmd == "tick":
+            try:
+                if not latest() or time.time() - latest().stat().st_mtime >= 23 * 3600:
+                    backup()
+                identity()
+                if time.time() - read("restore.json").get("at", 0) >= 29 * 86400:
+                    drill()
+            except Exception:
+                failures.append("recovery_task")
+        try:
+            report = check()
+        except Exception:
+            report = dict(at=time.time(), alerts=["monitor_or_db"])
+        report["alerts"].extend(failures)
+        save(OUT / "health.json", json.dumps(report).encode())
+        print(json.dumps(report))
+        if report["alerts"]:
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1])
+    except Exception as e:
+        sys.exit("Operation failed safely (" + type(e).__name__ + ")")

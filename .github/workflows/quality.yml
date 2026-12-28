@@ -1,0 +1,41 @@
+name: Classroom checks
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: "sqlite://"
+      JUDGE_MODE: fake
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: python3 tests/release_guard.py
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y age
+          python3 -m venv api/.venv
+          python3 -m venv private/dsa-venv
+          api/.venv/bin/pip install -r api/requirements.lock
+          private/dsa-venv/bin/pip install -r research/dsa.lock
+          pipx run --spec ruff==0.17.8 ruff check --isolated --select E9,F63,F7,F82 api infra/ops infra/schedule tests
+          pipx run pip-audit --disable-pip --no-deps -r api/requirements.lock -r research/dsa.lock
+          api/.venv/bin/python -m pytest -q api tests/test_pilot_ops.py tests/test_revision_review.py
+          api/.venv/bin/python tests/bank_manifest.py
+          api/.venv/bin/python tests/bank_quality.py --checks-only
+          api/.venv/bin/python tests/study_flow.py
+      - run: |
+          npm ci --ignore-scripts
+          npm --prefix web ci --ignore-scripts
+          npm audit
+          npm --prefix web audit
+          npm test
+          npm --prefix web run build
+          node tests/classroom.mjs
+          python3 tests/release_guard.py

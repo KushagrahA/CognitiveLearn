@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+[[ -f private/pilot/remote.enabled ]] || exit 1
+available=$(docker exec cognitive-pilot-db-1 psql -U postgres -d classroom -Atc "SELECT NOT EXISTS(SELECT FROM attempts WHERE status!='completed') AND NOT EXISTS(SELECT FROM class_members WHERE revoked IS NULL AND password_hash IS NOT NULL) AND NOT EXISTS(SELECT FROM studies WHERE opened IS NOT NULL)")
+[[ "$available" == t ]] || { echo "Run only before enrollment with an idle queue"; exit 1; }
+mkdir -p private/operations
+docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges --memory 256m --pids-limit 48 -v "$PWD/private/judge:/judge:ro" -i cognitive-pilot:local python - <tests/capacity.py | tee "private/operations/burst-$(date -u +%Y%m%dT%H%M%SZ).jsonl"

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+httpx
+pytest
+alembic
+
+argon2-cffi
+PyJWT

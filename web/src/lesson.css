@@ -1,0 +1,134 @@
+.guided {
+  min-width: 0;
+  font-size: 14px;
+  color: #163e36;
+  margin: 12px 0;
+}
+.guided .guideCard {
+  padding: 14px;
+  margin: 0 0 12px;
+  border: 1px solid #cce1dc;
+  border-radius: 14px;
+  background: #f7fbfa;
+  overflow-wrap: anywhere;
+}
+.guided .guideCard h3 {
+  margin: 7px 0;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-transform: none;
+}
+.guided .guideCard p {
+  margin: 8px 0 12px;
+  color: #314f4b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.guided .guideNote {
+  border-left: 3px solid #3a8976;
+  padding-left: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #345851;
+}
+.guided .walkCases,
+.guided .walkMoves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 12px 0;
+}
+.guided .walkCases button,
+.guided .walkMoves button {
+  padding: 9px;
+  min-width: 36px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.25;
+  color: #245449;
+  background: #fff;
+  white-space: normal;
+}
+.guided .walkCases button[aria-pressed="true"],
+.guided button:not(:disabled):hover {
+  background: #0b6958;
+  color: #fff;
+}
+.guided button:focus-visible {
+  outline: 3px solid #99581d;
+  outline-offset: 2px;
+}
+.guided .walkCanvas {
+  background: white;
+  border: 1px solid #dbe8e4;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+}
+.guided .walkGraph {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 6px auto;
+  max-width: 380px;
+  font-size: 17px;
+}
+.walkCells {
+  display: flex;
+  gap: 3px;
+  text-align: center;
+  margin: 12px 0;
+  justify-content: center;
+}
+.walkCells > div {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 60px;
+}
+.walkCells :is(span, b, strong) {
+  display: block;
+  line-height: 1.7;
+  min-height: 18px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.walkCells b,
+.walkCells strong {
+  border-radius: 6px;
+  font-size: 15px;
+  background: #e6eeec;
+  padding: 4px 0;
+}
+.walkCells .known b,
+.stairCells .known strong {
+  background: #116b5a;
+  color: white;
+}
+.walkCells .focus b,
+.stairCells .focus strong {
+  background: #ffda8a;
+  color: #403117;
+}
+.stairCells div:is(.known, .focus) b {
+  background: none;
+  color: #3d5752;
+}
+.guided .walkMoves {
+  justify-content: space-between;
+  font-size: 12px;
+}
+.guided .guideCard pre {
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #133c35;
+  color: #edfff7;
+  padding: 12px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    12px/1.7 ui-monospace,
+    monospace;
+}

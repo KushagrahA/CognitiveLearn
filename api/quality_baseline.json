@@ -1,0 +1,794 @@
+{
+  "A01": {
+    "collisions": 1,
+    "cpp": 24,
+    "digest": "ccf67f388b54dc5c68b43b3b5553dd5313a9003c2dfde25a8455debb18297eea",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "zero_baseline"
+    ]
+  },
+  "A02": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "4b05fbb1d83eb0ab71b43a4b6a48f60981b6d68fec655a429443c64f0941dedc",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "A03": {
+    "collisions": 2,
+    "cpp": 25,
+    "digest": "c2471c93aa322c6a4bd38edadea5635feac1df0f726ff112ab790089e4f06687",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "strict_order"
+    ]
+  },
+  "A04": {
+    "collisions": 0,
+    "cpp": 70,
+    "digest": "77458a19d3567da83d959a91ed54c82143c7af0e4fd44b4d469e63076c9d238e",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "self_pair"
+    ]
+  },
+  "A05": {
+    "collisions": 0,
+    "cpp": 70,
+    "digest": "47b9ea55609b7a011f05df03d873d25ae643132d760e3d408f9f5fe309ef4555",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "missing_pair"
+    ]
+  },
+  "A06": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "51a2cc9d390be9f54a71e32a41f315bbf347d97a6f50c42cafa6f882c8bae8fa",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "A07": {
+    "collisions": 2,
+    "cpp": 24,
+    "digest": "7489ab7aa374d7a172f6d630f6715c90b4a61c5d32a331cb7370be9ce547b028",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "zero_baseline"
+    ]
+  },
+  "A08": {
+    "collisions": 0,
+    "cpp": 70,
+    "digest": "ccb6cf36e8515929aaada603e6af2df398a8d059c8144c79106fd9cd6e84bc0d",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "self_pair"
+    ]
+  },
+  "B01": {
+    "collisions": 2,
+    "cpp": 25,
+    "digest": "d009cf9420fd849c360ba592165e01b4aa44e77fe597e1cb2f4ade464b9e0bc6",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "last_match"
+    ]
+  },
+  "B02": {
+    "collisions": 3,
+    "cpp": 26,
+    "digest": "1780c082eee8fe5cdfe6d0e626ec77edc468531ab587d474cd36a844b50926c3",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "last_match"
+    ]
+  },
+  "B03": {
+    "collisions": 0,
+    "cpp": 24,
+    "digest": "205130c569a70ca9b9e5fba0f72130f8a29323a1d65ac73b6ea2a71e220914e3",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "B04": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "fb3545ec1457be44a46a58aa00d7afec582f95aeadaa183f912c2186af0834cc",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "B05": {
+    "collisions": 0,
+    "cpp": 24,
+    "digest": "488fefa65ec0a87bed7e38e0be6cb094cfdc3555333d8705b7a5ba538698ec4b",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "B06": {
+    "collisions": 2,
+    "cpp": 25,
+    "digest": "13d0e1acd1b983f478b90fc5664bc46260373ee94a1b0180cc6d1c5cfddce0f1",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": [
+      "equal_pairs"
+    ]
+  },
+  "B07": {
+    "collisions": 1,
+    "cpp": 24,
+    "digest": "68203eb632db297746fced36a201a9837bd4b226716719595f174553ad1df624",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "last_match"
+    ]
+  },
+  "B08": {
+    "collisions": 4,
+    "cpp": 23,
+    "digest": "b5942b408cb35d41afb4fc4ecfef2d773153183ce6be1bf4b6b8eee0b9051136",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "last_only"
+    ]
+  },
+  "D01": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "41664724dd794cbe9bdc684d552cfb38109c18861f844c5a9eb9b9dd6cec3b8e",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "D02": {
+    "collisions": 1,
+    "cpp": 26,
+    "digest": "6786bb101253c0f54580cfc2a601dc219e2d5c283104bf4131dea9fb0bd73623",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "empty_choice"
+    ]
+  },
+  "D03": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "f4cfa5bd5424be16ec3cd10d0d3c40730914dd8563e34944d0973202b164072c",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "D04": {
+    "collisions": 0,
+    "cpp": 28,
+    "digest": "3a3f5c37e708a648cb142415aa49f6789cb5b0a0c1946780fcf495ecbbe2d265",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "no_overlap"
+    ]
+  },
+  "D05": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "8b903146918e0e60d93ab7692eff1d5b3d1a832e24fe2eaafc1c917dabbd07cb",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "D06": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "ef84624377dd8af2942818f37dee81523e85b43ee9bc607b7f77ba1b708cd1df",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "D07": {
+    "collisions": 1,
+    "cpp": 25,
+    "digest": "7e5bcfc895dabd8e27fe3137c28ee4a1e805fa726be209542f65e19dde296d91",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "empty_choice"
+    ]
+  },
+  "D08": {
+    "collisions": 0,
+    "cpp": 23,
+    "digest": "01a397c54193ad299b1382615d50223c9186bd325ec75620b3703baa2e4afe96",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "no_overlap"
+    ]
+  },
+  "G01": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "9bd1d308040214bf77a6a73b335574675787488f214dc2f01bcdcd46c79a3686",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "G02": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "344120f20fe8c1bef5d1999dade7ae4ba125b758fa21521678e07dda06888a58",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "G03": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "b4fae8d28a938d16247a6073572f5e4f7e8ed09047b5e71295d01d6796c9ada1",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "G04": {
+    "collisions": 2,
+    "cpp": 26,
+    "digest": "266ade8e7f1fa72be5d1397bad8c28b459d90ce4a9c2e31e34691ad238af9132",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "count_nodes"
+    ]
+  },
+  "G05": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "4773c62aaaa10389a8d728deff6010fdeb90d0d3011530b2d8242a4d9b8b5988",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "G06": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "127234898958059e1bcb215bd8777595f7dbcb9d17079db3fe3669680a6d765e",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "G07": {
+    "collisions": 3,
+    "cpp": 22,
+    "digest": "3c3a2831d8a2a5d7d15b80003c136a912dafa0a54f6bb0e1f9ecf6b7cbded7a1",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "visit_source"
+    ]
+  },
+  "G08": {
+    "collisions": 1,
+    "cpp": 22,
+    "digest": "b6a521e1ad9b1f89280e056bc884f358cd0a9c07ab25a1b4a807828035a3cdb9",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "count_nodes"
+    ]
+  },
+  "K01": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "821bbe255f082175312b723d7f89d7103dfe898b1371be8ce46c71c82c043164",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "empty_result",
+      "opposite_end"
+    ]
+  },
+  "K02": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "a32b5f26afdf316ceba155edfd0dc3c7e5df64b6a47ef680bbf7fda7eaa32bef",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "K03": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "50b3e0776c730f236645da2a61d0fad5460fdde72e717a322c306287006f3a92",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "K04": {
+    "collisions": 0,
+    "cpp": 28,
+    "digest": "455f7816d55d14f49ffb43eaeb1fd287c05a72db079219990813b473e6330144",
+    "hiddenProbes": 0,
+    "publicProbes": 1,
+    "review": "Medium",
+    "signals": []
+  },
+  "K05": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "e0531bf64bf2d62ef58a154c55c885321fdd959ae6bd6d5fd86e7669fd8595a4",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "non_strict"
+    ]
+  },
+  "K06": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "d2fde052ed6590d90043308c7c2ea750be6d0f3829c9657c6a7d5f477c213642",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "K07": {
+    "collisions": 0,
+    "cpp": 24,
+    "digest": "119e21402aa1711e15bd47cbe5d23afb30b8cf8f522b15eb43b903dba0999260",
+    "hiddenProbes": 1,
+    "publicProbes": 1,
+    "review": "Easy",
+    "signals": [
+      "opposite_end"
+    ]
+  },
+  "K08": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "50137e920bdc4482313448813b59cb0e968d6d101f6ad685cdc261523c89dec1",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "L01": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "31c9c409ab245829a8f1041ed538a6f021598fa63d8c256b50e7f003e86533dd",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "L02": {
+    "collisions": 2,
+    "cpp": 26,
+    "digest": "8c9716d9d2db1e5f305c3d3d02fe97a4d6145c0bf5ef3456249e6937f690156b",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "last_match"
+    ]
+  },
+  "L03": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "414bf6866ab6a491c482bfc3d6f24937b49a0351d0a5002f18f5f70fe3423624",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "L04": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "f4f86470773486405812e79dbe168780c4c46c8ab6fff36cc1a561f5164733aa",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "L05": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "a29ff1248540b994916fcdb3b01c5f79191e51eb40c6e78c9f85ad6eeeab5008",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "L06": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "341c17751c8a4e164b4bf03b4b5dd896539bc826787230a48e869a8257ad9e7c",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": [
+      "partial_group"
+    ]
+  },
+  "L07": {
+    "collisions": 3,
+    "cpp": 22,
+    "digest": "0d2d38626784269e0c21dcbfaad4685f06cbe4ead7e926dda360816968e32cd3",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "last_only"
+    ]
+  },
+  "L08": {
+    "collisions": 0,
+    "cpp": 22,
+    "digest": "040fde6d0e5fba04962e65081af745d7db41e6a4a04e38c48d1215ca65121d4f",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "Q01": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "ba8da936affde70029d8f01f800b1d4c94d8376d81561d3523711bd2084488d2",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "empty_result",
+      "opposite_end"
+    ]
+  },
+  "Q02": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "1c9039f5d394c56551aa35b7312ebd9e004a78f1a5f77272a4a89b6088c6c757",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "Q03": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "122ff633b6a215f5315991a9ccc5794e54eba3970dc290f77b643261218b6ffd",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "Q04": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "6e421ca8da58e34b04c0bfa267e1a94c1ec67effeb100e821a3480e9ba4dfa5a",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "Q05": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "7ff5530ed296b658f47bf8b54f46d118bd9cb34327ad5ec53f30a0f9bd5a208e",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "opposite_end"
+    ]
+  },
+  "Q06": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "c9894fa9b61ba9541d18e747d704a53bf418e02c342519e5e1dae64bbbb45fd6",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "Q07": {
+    "collisions": 0,
+    "cpp": 24,
+    "digest": "8fe7409ea2c0fed34fd46c933cc31855cf828c9056909a97526f025adbbc2f3a",
+    "hiddenProbes": 1,
+    "publicProbes": 1,
+    "review": "Easy",
+    "signals": [
+      "opposite_end"
+    ]
+  },
+  "Q08": {
+    "collisions": 0,
+    "cpp": 22,
+    "digest": "ccc65b349090a6d5f54b55263236a56abab102056140595c4bb52cdb69d53098",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "R01": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "b6ad2d36a53fb09cda05a74ad1b5007437642e66c3236eadd1f9db7bd8299749",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "R02": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "47dfc687aba73e1d8408386a00854a1785ae2b66e23de927143b05b595a12c3a",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "R03": {
+    "collisions": 0,
+    "cpp": 28,
+    "digest": "97c8c755757ea6e9552fbbef1f6e891344e2554cd5af1b25436feec7994a517e",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "R04": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "7a0d30249f36601d424f4a2f078aa01e85494e7db32c7abdc898495a63056746",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "empty_result"
+    ]
+  },
+  "R05": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "4b6f33efd4ff5fe0dbcb24730ba4c09a70a3630f81905dd27ce3640d7051494a",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "R06": {
+    "collisions": 0,
+    "cpp": 24,
+    "digest": "b4a89efbb93e546c710507577e463626c4a0488786a5d73982986fb01194c6d1",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "R07": {
+    "collisions": 1,
+    "cpp": 24,
+    "digest": "4e11f0bcf6c8ce865f5e5bd7a08f912e883cbdcc47a66a52e7d9fae411e988e1",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "missing_zero"
+    ]
+  },
+  "R08": {
+    "collisions": 1,
+    "cpp": 25,
+    "digest": "c0df67a7139052f4f3193a7952e167df97d85cbd740ece80750d9aa9d39cd667",
+    "hiddenProbes": 2,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "empty_choice"
+    ]
+  },
+  "S01": {
+    "collisions": 0,
+    "cpp": 28,
+    "digest": "c5f76fa98746a9bf1ef86d670bc0b892feec9462ddba62ce3caa7d74a09a26db",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "empty_result"
+    ]
+  },
+  "S02": {
+    "collisions": 1,
+    "cpp": 28,
+    "digest": "26a8b578921974d54a8d56da10f1464a2d5ecfaffa289a00c54872aeb4076298",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "case_fold"
+    ]
+  },
+  "S03": {
+    "collisions": 0,
+    "cpp": 28,
+    "digest": "643f806dfe1364f75dc531556596cbff8665ab5dcda83e82a5bdfadc72a33a97",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "S04": {
+    "collisions": 1,
+    "cpp": 27,
+    "digest": "c6a661e411b2310b484eb8d43064524a00e5f4e16647fc1eadb9127c1747920c",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "counts"
+    ]
+  },
+  "S05": {
+    "collisions": 0,
+    "cpp": 28,
+    "digest": "877927f629e51cf77476db06c80a63f39cbb340d3a7a002678a67de63878f623",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "S06": {
+    "collisions": 0,
+    "cpp": 27,
+    "digest": "323bfa0b62d1545e1b985de137442501373a89036adba4e456d657bdecfff26b",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "S07": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "e7d6dae78d67580cd9020fcdf01afae076b78dee79e1af48ed2b6b85e5203d12",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "S08": {
+    "collisions": 2,
+    "cpp": 25,
+    "digest": "dc0edd0bed3150b5ad6652f4c08527ff93f16fffbded91a2b97110b501779493",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": [
+      "counts"
+    ]
+  },
+  "T01": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "e5b78ef13c9aea738217d17574bc0b2f3c9585275a46f273b842940412e5a1ac",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "T02": {
+    "collisions": 0,
+    "cpp": 26,
+    "digest": "99a9bf9a47d1619fb0dfe6535f24dac4a4eca2810ebfad239601d70eca64acba",
+    "hiddenProbes": 0,
+    "publicProbes": 1,
+    "review": "Easy",
+    "signals": []
+  },
+  "T03": {
+    "collisions": 2,
+    "cpp": 25,
+    "digest": "411dfa41d4e282fb5b7b36ace780d615b425c01ab12b588ba17ea4a0c45603f0",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": [
+      "edge_height"
+    ]
+  },
+  "T04": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "ba53e5d4fc6294f5304a7e87c0b1da30b963584002105274b94541ef9a8fe0a9",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "T05": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "b4e70b13bca101295ea10ac7d4304214cf600eee83c514d2bafb1d66a276b07e",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  },
+  "T06": {
+    "collisions": 0,
+    "cpp": 25,
+    "digest": "febdf55b958ecc9ecfe6d95e23de5513959c2448131a63134786128b7b2b9ca4",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Hard",
+    "signals": []
+  },
+  "T07": {
+    "collisions": 0,
+    "cpp": 22,
+    "digest": "65bbe88db9b0d83f9845e2a53dbb6965ee04b1eb3feff503de420ac35bbed235",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Easy",
+    "signals": []
+  },
+  "T08": {
+    "collisions": 0,
+    "cpp": 22,
+    "digest": "d934c87644da916b9a6eb24d6e082b71a9860029d9b5faa0219895132ccfb079",
+    "hiddenProbes": 1,
+    "publicProbes": 0,
+    "review": "Medium",
+    "signals": []
+  }
+}

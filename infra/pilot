@@ -1,0 +1,104 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+dir=private/pilot
+mkdir -p "$dir"
+compose() {
+  if [[ -f "$dir/remote.enabled" ]]; then
+    docker compose --env-file "$dir/config.env" --env-file "$dir/worker.env" -f infra/compose.yml -f infra/remote.yml "$@"
+  else
+    docker compose --env-file "$dir/config.env" -f infra/compose.yml "$@"
+  fi
+}
+case "${1:-}" in
+  init|renew)
+    ip=${2:-$(ipconfig getifaddr en0)}
+    if [[ "$1" == renew ]]; then
+      test -f "$dir/config.env"
+      compose down
+    fi
+    python3 - "$ip" "$1" <<'PY'
+from ipaddress import IPv4Address,ip_network
+import sys,secrets
+ip=IPv4Address(sys.argv[1])
+if not any(ip in ip_network(c) for c in ("10.0.0.0/8","172.16.0.0/12","192.168.0.0/16")):
+    sys.exit("Use a private LAN IP")
+if sys.argv[2]=="renew":
+    from pathlib import Path
+    p=Path("private/pilot/config.env")
+    lines=p.read_text().splitlines()
+    assert lines[0].startswith("LAN_IP=")
+    tmp=p.with_suffix(".next")
+    tmp.write_text("\n".join(["LAN_IP="+str(ip),*lines[1:]])+"\n")
+    tmp.replace(p)
+    sys.exit(0)
+with open("private/pilot/config.env","x") as f:
+    print("LAN_IP="+str(ip),file=f)
+    for name in ("DB_ADMIN","DB_APP","SIGNING_KEY"):print(name+"="+secrets.token_hex(32),file=f)
+PY
+    mkdir -p "$dir/tls"
+    temp=$(mktemp -d)
+    trap 'rm -f "$temp/issuer.key" "$temp/request" "$temp/extensions"; rmdir "$temp"' EXIT
+    openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 100 -subj '/CN=CognitiveLearn Private Pilot' -addext 'basicConstraints=critical,CA:TRUE,pathlen:0' -addext 'keyUsage=critical,keyCertSign,cRLSign' -keyout "$temp/issuer.key" -out "$dir/Pilot-CA.crt"
+    openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -subj "/CN=$ip" -keyout "$dir/tls/site.key" -out "$temp/request"
+    printf 'subjectKeyIdentifier=hash\nauthorityKeyIdentifier=keyid,issuer\nsubjectAltName=IP:%s\nextendedKeyUsage=serverAuth\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\n' "$ip" >"$temp/extensions"
+    openssl x509 -req -in "$temp/request" -CA "$dir/Pilot-CA.crt" -CAkey "$temp/issuer.key" -set_serial "0x$(openssl rand -hex 16)" -days 90 -extfile "$temp/extensions" -out "$dir/tls/site.crt"
+    openssl x509 -in "$dir/Pilot-CA.crt" -outform DER -out "$dir/Pilot-CA.cer"
+    openssl x509 -in "$dir/Pilot-CA.crt" -noout -fingerprint -sha256
+    ;;
+  start)
+    if [[ -f "$dir/remote.enabled" ]]; then
+      limactl start -y cl-judge
+    fi
+    VITE_PILOT=true npm --prefix web run build
+    mkdir -p "$dir/site"
+    cp -R web/dist/. "$dir/site/"
+    compose build api
+    compose up -d --wait db
+    compose run --rm migrate
+    if [[ -f "$dir/remote.enabled" ]]; then
+      compose up -d --wait judge feedback
+    fi
+    compose up -d --wait api edge
+    ;;
+  verify|enable)
+    [[ -s private/judge/client.key ]] || exit 1
+    limactl start -y cl-judge
+    compose build api
+    for i in {1..40}; do
+      if limactl shell --workdir / cl-judge sh -c 'ss -lnt | grep -q "127.0.0.1:19443"'; then break; fi
+      sleep 1
+    done
+    docker run --rm --read-only --cap-drop ALL -v "$PWD/private/judge:/judge:ro" cognitive-pilot:local python check_remote.py
+    if [[ "$1" == verify ]]; then exit 0; fi
+    if [[ ! -e "$dir/worker.env" ]]; then
+      python3 -c 'import secrets;print("GRADER_PASS="+secrets.token_hex(32));print("FEEDBACK_PASS="+secrets.token_hex(32))' >"$dir/worker.env"
+    fi
+    touch "$dir/remote.enabled"
+    "$0" start
+    ;;
+  lock)
+    if [[ -f "$dir/remote.enabled" ]]; then
+      compose rm -sf judge feedback
+      rm "$dir/remote.enabled"
+    fi
+    "$0" start
+    ;;
+  invite|reset|revoke)
+    [[ $2 =~ ^[A-Za-z][A-Za-z0-9_]{0,39}$ && $3 =~ ^[A-Za-z][A-Za-z0-9_]{0,39}$ ]] || exit 1
+    mkdir -p "$dir/codes"
+    file="$dir/codes/$2-$3.txt"
+    temp=$(mktemp "$dir/codes/.code.XXXXXXXX")
+    trap 'rm -f "$temp"' EXIT
+    compose exec -T api python pilot_admin.py "$@" >"$temp"
+    if [[ -s $temp ]]; then mv "$temp" "$file"; echo "Saved private code in $file"; else rm -f "$file"; fi
+    ;;
+  study-pipe) compose exec -T api python study_admin.py ;;
+  status) compose ps ;;
+  stop) compose down ;;
+  backup)
+    exec infra/ops backup
+    ;;
+  *) echo 'Choose init, renew, verify, enable, lock, start, status, stop, invite, reset, revoke or backup'; exit 1 ;;
+esac

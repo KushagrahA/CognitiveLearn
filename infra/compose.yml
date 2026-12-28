@@ -1,0 +1,72 @@
+name: cognitive-pilot
+x-api: &api
+  image: cognitive-pilot:local
+  build: ../api
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 96
+  mem_limit: 640m
+  tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+  networks: [private]
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN:?}
+      POSTGRES_DB: classroom
+    volumes: [data:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","classroom"]
+      interval: 3s
+      retries: 20
+  migrate:
+    <<: *api
+    profiles: [operator]
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${DB_ADMIN:?}@db/classroom
+      APP_ENV: pilot
+      JUDGE_MODE: locked
+      RUNTIME_PASS: ${DB_APP:?}
+    command: ["python","migrate_pilot.py"]
+  api:
+    <<: *api
+    environment:
+      DATABASE_URL: postgresql+psycopg://practice:${DB_APP:?}@db/classroom
+      APP_ENV: pilot
+      JUDGE_MODE: locked
+      STUDENT_ENROLLMENT: "closed"
+      WEB_ORIGIN: https://${LAN_IP:?}:8443
+      JWT_SECRET: ${SIGNING_KEY:?}
+    healthcheck:
+      test: ["CMD","python","-c","from store import db; db.connect().exec_driver_sql('select 1 from class_members limit 1'); import socket; socket.create_connection(('127.0.0.1',8000),2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 4
+  edge:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports: ["${LAN_IP:?}:8443:8443"]
+    networks: [edge,private]
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      LAN_IP: ${LAN_IP:?}
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    tmpfs: [/data,/config,/tmp]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../private/pilot/tls:/tls:ro
+      - ../private/pilot/site:/srv/web:ro
+networks:
+  private:
+    internal: true
+  edge: {}
+volumes:
+  data: {}

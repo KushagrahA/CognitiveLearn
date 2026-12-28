@@ -1,0 +1,229 @@
+.quality {
+  margin-top: 10px;
+  padding-bottom: 48px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.quality .qLine,
+.qTabs,
+.qFilters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.quality .qLine {
+  font-size: 13px;
+  color: #496962;
+  margin-bottom: 12px;
+}
+.quality .qLine a {
+  margin-right: auto;
+}
+.school .quality h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -1.3px;
+}
+.qStats,
+.qLevels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.qStats button {
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  gap: 6px;
+  border-radius: 16px;
+  padding: 18px;
+  position: relative;
+}
+.qStats svg {
+  color: #158064;
+  position: absolute;
+  right: 15px;
+  top: 17px;
+}
+.qStats button:first-child {
+  background: #114a40;
+  color: white;
+}
+.qStats button:first-child svg {
+  color: #a0e8cd;
+}
+.qStats button span:last-child {
+  font-size: 12px;
+  font-weight: 500;
+}
+.qStats b {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+.qTabs {
+  margin: 24px 0 14px;
+  gap: 5px;
+}
+.qTabs button {
+  background: transparent;
+  border: 0;
+  padding: 12px 15px;
+  color: #3a6059;
+}
+.qTabs button[aria-pressed="true"] {
+  color: white;
+  background: #146651;
+}
+.qTabs button:hover:not([aria-pressed="true"]) {
+  background: #deebe7;
+}
+.qBox {
+  background: white;
+  border: 1px solid #d4e3de;
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 28px);
+  margin-bottom: 16px;
+}
+.quality .qBox p {
+  font-size: 14px;
+  margin: 9px 0 15px;
+  line-height: 1.55;
+  color: #445e5b;
+}
+.qLevels {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0 12px;
+}
+.qLevels button {
+  overflow: hidden;
+  position: relative;
+  padding: 12px 2px 16px;
+}
+.qLevels span {
+  height: 5px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #258464;
+}
+.qLevels button:nth-child(2) span {
+  background: #4979ae;
+}
+.qLevels button:last-child span {
+  background: #b4702b;
+}
+.qFilters {
+  margin-top: 23px;
+}
+.quality .qFilters :is(input, select) {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 148px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #c7d9d2;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.quality .qFilters input {
+  flex: 2 1 182px;
+}
+.quality details {
+  border-top: 1px solid #e1ebe7;
+  padding: 0;
+  background: none;
+}
+.quality summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+  color: #173e36;
+}
+.quality summary:hover,
+.quality details[open] summary {
+  color: #08644b;
+}
+.quality .qRow {
+  display: inline-grid;
+  vertical-align: middle;
+  align-items: center;
+  width: calc(100% - 25px);
+  grid-template-columns: 48px 2fr 1fr 1.3fr 0.8fr;
+  gap: 10px;
+  font-size: 14px;
+}
+.qRow b {
+  color: #47706b;
+}
+.qRow small,
+.quality .qDetail small {
+  font-weight: 500;
+  color: #526c67;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  display: block;
+}
+.qRow span:nth-child(n + 3) {
+  font-weight: 500;
+  font-size: 13px;
+}
+.qFlag {
+  color: #894600;
+}
+.qDetail,
+.quality .qBox .qEmpty {
+  background: #f2f7f5;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.qDetail h3 {
+  margin: 0;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.qDetail svg {
+  vertical-align: middle;
+}
+@media (max-width: 780px) {
+  .quality .qRow {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .qRow b,
+  .qRow span:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .qStats,
+  .qTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .qStats button {
+    padding: 13px;
+  }
+  .qStats svg {
+    display: none;
+  }
+  .qTabs button {
+    padding: 10px 3px;
+  }
+  .qLevels {
+    gap: 4px;
+  }
+  .qLevels button {
+    font-size: 12px;
+  }
+  .quality .qLine span {
+    order: 3;
+    width: 100%;
+  }
+}

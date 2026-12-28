@@ -1,0 +1,92 @@
+.studioGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.studio fieldset {
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+}
+.studio .card {
+  overflow-wrap: anywhere;
+}
+.studioTools,
+.studioActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 20px;
+}
+.studioActions {
+  justify-content: start;
+  margin: 20px 0 0;
+}
+.studio .studioTools select {
+  width: min(100%, 460px);
+  margin: 0;
+  background: white;
+}
+.studio label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.studio textarea,
+.studio input {
+  display: block;
+  width: 100%;
+  font: 400 15px/1.5 system-ui;
+  color: #203e3b;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #b4cbc4;
+  margin-top: 6px;
+  resize: vertical;
+}
+.studio .studioCode,
+.studio pre {
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+  background: #f1f6f4;
+  padding: 14px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+.studio .advance {
+  background: #04634e;
+  color: white;
+}
+.studio .caution {
+  color: #8a391d;
+  background: #fff1e6;
+}
+.studioNotice {
+  background: #deeee9;
+  border-radius: 10px;
+  padding: 14px;
+}
+.studio summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 15px 0;
+}
+.studio .versionRow {
+  margin: 16px 0;
+  border-top: 1px solid #dde5e1;
+  padding: 14px 0 0;
+}
+.studio button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 780px) {
+  .studioGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

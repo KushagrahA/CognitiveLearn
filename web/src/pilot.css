@@ -1,0 +1,71 @@
+.portal {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 10% 12%, #d9ede4, transparent 55%), #eff4f3;
+}
+.portal section {
+  max-width: 430px;
+  width: 100%;
+  background: white;
+  padding: clamp(20px, 5vw, 38px);
+  border-radius: 20px;
+  box-shadow: 0 16px 50px #123b3610;
+  border: 1px solid #d7e4df;
+}
+.portal small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.1em;
+  font-weight: 650;
+  color: #007058;
+  margin: 30px 0 8px;
+}
+.portal h1 {
+  font-size: 27px;
+  letter-spacing: -0.8px;
+  margin: 0;
+}
+.portal p {
+  margin: 5px 0 18px;
+  color: #506966;
+}
+.portal label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.portal input {
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+  padding: 11px;
+  border: 1px solid #aabbba;
+  border-radius: 8px;
+  background: #fbfdfc;
+  color: #132e29;
+  font: 16px system-ui;
+}
+.portal button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 11px;
+}
+.portal [role="alert"] {
+  color: #9e3514;
+}
+@media (max-width: 650px) {
+  header:has(.classButton):has([aria-label="Sign out"]) strong {
+    display: none;
+  }
+  header:has(.classButton):has([aria-label="Sign out"]) {
+    padding: 0 5px;
+    gap: 2px;
+    font-size: 0;
+  }
+}

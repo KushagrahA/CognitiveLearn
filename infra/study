@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Private pilot coordinator. Never print invitation values or export rows."""
+
+import argparse, json, os, re, sys, subprocess, tempfile
+from pathlib import Path
+
+os.umask(0o077)
+os.chdir(Path(__file__).resolve().parents[1])
+p = argparse.ArgumentParser()
+p.add_argument(
+    "operation",
+    choices=["prepare", "status", "open", "close", "complexity", "export", "validate"],
+)
+p.add_argument("cohort")
+p.add_argument("version", nargs="?")
+p.add_argument("--size", type=int, default=30)
+p.add_argument("--final", type=int, default=6)
+p.add_argument("--days", type=int)
+p.add_argument("--terms", type=Path)
+p.add_argument("--reference")
+p.add_argument("--confirmed", action="store_true")
+p.add_argument("--key")
+p.add_argument("--decision", choices=["linear", "nlogn", "quadratic"])
+a = p.parse_args()
+for v in [a.cohort, a.version or "unused"]:
+    if not re.fullmatch("[A-Za-z][A-Za-z0-9_]{0,39}", v):
+        p.error("Use a short identifier")
+req = vars(a).copy()
+if a.operation == "open":
+    if not (a.terms and a.reference and a.confirmed and a.days):
+        p.error("Requires approved --terms file, --reference, --days and --confirmed")
+    req["terms"] = a.terms.read_text().strip()
+elif a.terms:
+    p.error("--terms only applies to open")
+if a.operation == "validate":
+    req["operation"] = "export"
+if a.operation in ("export", "validate") and not a.version:
+    p.error("Provide a release version")
+if a.operation == "complexity" and a.key and not a.decision and not sys.stdout.isatty():
+    p.error("View permitted source only in a private interactive terminal")
+proc = subprocess.run(
+    ["infra/pilot", "study-pipe"],
+    input=json.dumps(req),
+    text=True,
+    stdout=subprocess.PIPE,
+)
+if proc.returncode:
+    sys.exit("Study request declined or service unavailable.")
+data = json.loads(proc.stdout)
+if a.operation in ("export", "validate"):
+    root = Path("private/reviewed")
+    dest = root / a.version
+    raw = "".join(json.dumps(r, sort_keys=True) + "\n" for r in data)
+    if a.operation == "validate":
+        if (dest / "windows.jsonl").read_text() != raw or (
+            dest / "pilot.txt"
+        ).read_text() != a.cohort:
+            sys.exit("Release changed. Re-export after reconciling consent and labels.")
+        print("Verified current pilot release.")
+    else:
+        root.mkdir(parents=True, exist_ok=True)
+        if dest.exists():
+            p.error("Choose a fresh version.")
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            d = Path(tmp)
+            (d / "windows.jsonl").write_text(raw)
+            (d / "pilot.txt").write_text(a.cohort)
+            d.rename(dest)
+        print("Saved private release", a.version, len(data), "histories.")
+elif a.operation == "complexity" and a.key and not a.decision:
+    print(data["version"])
+    for line in data["source"].splitlines():
+        print(ascii(line)[1:-1])
+else:
+    print(json.dumps(data, indent=2))

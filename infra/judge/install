@@ -1,0 +1,35 @@
+#!/bin/bash
+# Provision a dedicated Linux VM. No project mount or application credentials.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/../.."
+guest() { limactl shell --workdir / cl-judge "$@"; }
+if ! limactl list --format '{{.Name}}' | grep -qx cl-judge; then
+  limactl start -y infra/judge/cl-judge.yaml
+else
+  limactl start -y cl-judge
+fi
+guest sh -ec 'if findmnt -rn -t virtiofs,9p; then exit 1; fi; sudo docker info >/dev/null'
+mkdir -p private/judge
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 100 -subj /CN=CL-Runner-Issuer -addext basicConstraints=critical,CA:TRUE,pathlen:0 -addext keyUsage=critical,keyCertSign -keyout "$tmp/issuer.key" -out "$tmp/ca.crt"
+for name in server client; do
+  openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -subj "/CN=$name" -keyout "$tmp/$name.key" -out "$tmp/$name.req"
+  echo "extendedKeyUsage=${name}Auth" >"$tmp/extensions"
+  if [[ "$name" == server ]]; then echo "subjectAltName=DNS:host.docker.internal,IP:127.0.0.1" >>"$tmp/extensions"; fi
+  openssl x509 -req -in "$tmp/$name.req" -CA "$tmp/ca.crt" -CAkey "$tmp/issuer.key" -set_serial "0x$(openssl rand -hex 16)" -days 90 -extfile "$tmp/extensions" -out "$tmp/$name.crt"
+done
+guest sudo sh -ec 'id clrunner >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin clrunner
+systemctl stop cl-judge.service 2>/dev/null || true
+install -d -m 750 -o root -g clrunner /opt/cl-judge'
+docker save cl-compiler:local cl-runtime:local | guest sudo docker load
+cp api/{sandbox,verify_runner}.py infra/judge/{service.py,cl-judge.service,cljobs.slice} "$tmp/"
+COPYFILE_DISABLE=1 tar -C "$tmp" -cf - ca.crt server.crt server.key sandbox.py verify_runner.py service.py cl-judge.service cljobs.slice | guest sudo tar --no-same-owner -C /opt/cl-judge -xf -
+guest sudo sh -ec 'chgrp clrunner /opt/cl-judge/*; chmod 640 /opt/cl-judge/*
+install -m 644 /opt/cl-judge/cljobs.slice /etc/systemd/system/
+install -m 644 /opt/cl-judge/cl-judge.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now cl-judge.service'
+cp "$tmp"/{client.key,client.crt,ca.crt} private/judge/
+chmod 600 private/judge/*

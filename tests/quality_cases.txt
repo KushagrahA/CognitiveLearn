@@ -1,0 +1,100 @@
+# Staff only. ID | input | independent answer | plausible wrong output | expected signal or abstention | error
+A01|3 -8 -2 -6|-2|0|zero_baseline|zero maximum
+A02|3 -8 -2 -6|-6 -2 -8|-8 -2 -6|-|identity
+A03|3 2 2 3|YES|NO|strict_order|reject ties
+A04|1 6 3|NONE|0 0|self_pair|reuse position
+A05|3 0 0 1 0|0 2|NONE|missing_pair|discard duplicates
+A06|4 4 3 2 1|0|6|-|left bound only
+A07|4 0 9 -1 -9|-9|-1|-|skip tail
+A08|2 0 0 0|0 1|0 0|self_pair|reuse position
+S01|_|_||empty_result|omit marker
+S02|Aa|2|1|case_fold|lowercase only
+S03|abba|YES|NO|-|odd lengths only
+S04|abc aabc|NO|YES|counts|sets only
+S05|abba|2|3|-|move left boundary backwards
+S06|baaac aa|2|1|-|ignore multiplicity
+S07|abdcba|NO|YES|-|skip middle pair
+S08|xxy xyy|NO|YES|counts|sets only
+L01|0|0|1|-|count sentinel
+L02|3 -999 -1000 1000 -999|2|-1|-|skip tail
+L03|0 7|7|EMPTY|-|drop new head
+L04|3 -8 -2 -6|-6 -2 -8|-8|-|lose suffix
+L05|1 3 0|YES|NO|-|miss self cycle
+L06|5 3 1 3 2 7 0|2 3 1 7 0|2 3 1 0 7|partial_group|reverse short tail
+L07|3 7 7 7 7|3|1|last_only|stop at first
+L08|2 7 6|6 7|7 6|-|identity
+K01|1 0|EMPTY||empty_result|skip failed pop
+K02|3 2 2 3|3 2 2|3 2|-|remove duplicates
+K03|)(|NO|YES|-|only count brackets
+K04|([)]|NO|YES|-|independent counters
+K05|3 2 2 3|3 3 -1|2 3 -1|non_strict|accept equality
+K06|3 2 2 2|6|0|-|skip final flush
+K07|5 2 0 0 8 0|2 EMPTY 8|2 8|-|ignore failed undo
+K08|Cb|NO|YES|-|ignore tag type
+T01|0|0|1|-|count null
+T02|1 5|1|0|-|exclude root
+T03|5 1 null 2 null 3|3|2|edge_height|edges
+T04|5 1 null 2 null 3|1 2 3|1|-|stop at null
+T05|5 8 4 10 2 9|NO|YES|-|local bounds
+T06|9 9 4 null 3 5 1 null null 6|4|3|-|root paths only
+T07|3 3 null 7|1|0|-|full nodes only
+T08|3 1 null -9|1 -9|1 9|-|absolute sum
+B01|3 2 2 2 3|0|1|last_match|last occurrence
+B02|4 4 1 2 3 4|3|-1|-|exclude final index
+B03|4 2 3 4 1|1 2 3 4|2 3 4 1|-|skip insertion at zero
+B04|3 2 2 2 2|0 2|0 0|-|stop at first
+B05|2 4 6 1 4|1 6|1 4 4 6|-|strict overlap
+B06|2 0 0|0|1|equal_pairs|include ties
+B07|1 6 4|-1|0|-|unchecked insertion point
+B08|4 2 0 1 2 2|2|1|last_only|existence only
+Q01|1 0|EMPTY||empty_result|skip failed removal
+Q02|3 5 -8 -2 -6|-8 -2 -6|-8 -2 -6 0 0|-|pad to k
+Q03|3 7 -8 -2 -6|-2 -6 -8|-8 -2 -6|-|discard excess rotation
+Q04|8 2 1 2 0 3 4 0 0 0|1 2 3 EMPTY|1 3 4 EMPTY|-|overwrite full
+Q05|8 1 2 0 3 4 0 0 0|1 2 3 4|2 4 3 1|opposite_end|LIFO
+Q06|4 2 4 4 1 2|4 4 2|4 1 2|-|expire equal maxima
+Q07|5 2 0 0 8 0|2 EMPTY 8|2 8|-|skip empty service
+Q08|3 1 3 2 0|2|3|-|drop newest
+R01|3 0 2 2 3|0|2|-|include k
+R02|0|0|1|-|count digits
+R03|a|a|_|-|drop base character
+R04|0|_||empty_result|skip empty subset
+R05|aba|aab aba baa|aab aab aba aba baa baa|-|permutations by position
+R06|2|0|2|-|ignore diagonals
+R07|0|1|0|missing_zero|skip zero
+R08|0 0|1|0|empty_choice|no empty selection
+G01|1 0|0||-|skip isolated
+G02|5 0|0 0 0 0 0|0|-|truncate disconnected
+G03|1 0 0 0|YES|NO|-|require an edge
+G04|5 0 1 4|-1|0|-|unreachable as zero
+G05|5 0|5|1|-|single traversal
+G06|4 3 0 1 1 2 2 0|CYCLE|3|-|partial ordering
+G07|4 3 1 1 2 2 3 3 1|3|2|visit_source|omit source
+G08|4 4 0 3 0 1 0 2 1 3 2 3|2|3|count_nodes|nodes as distance
+D01|0|0|1|-|wrong base
+D02|1|1|2|-|start one step late
+D03|2 0 0|0|1|-|charge a step
+D04|1 7|7|0|-|skip singleton
+D05|2 3 4 7|-1|0|-|unreachable as zero
+D06|_ abc|3|0|-|empty row zero
+D07|0|1|0|empty_choice|omit empty tiling
+D08|2 1 8|8|9|no_overlap|take adjacent
+A07|2 7 9|7|0|zero_baseline|zero minimum
+L02|3 2 2 2 3|0|1|last_match|last match
+B02|3 2 2 2 3|0|1|last_match|last match
+B07|3 0 0 0 2|0|1|last_match|last match
+G04|1 0 0 0|0|1|count_nodes|source distance
+D02|0|1|0|empty_choice|omit empty climb
+D04|3 2 2 2|4|6|no_overlap|adjacent rewards
+K01|6 1 2 3 0 0 0|3 2 1|1 2 3|opposite_end|FIFO
+Q01|6 1 2 3 0 0 0|1 2 3|3 2 1|opposite_end|LIFO
+K07|4 7 1 0 0|1 7|7 1|opposite_end|FIFO
+Q07|4 7 1 0 0|7 1|1 7|opposite_end|LIFO
+# New candidate inputs for independent review
+K07|3 4 6 0|6|4|opposite_end|FIFO
+Q07|3 4 6 0|4|6|opposite_end|LIFO
+K04|[{]}|NO|YES|-|independent counters
+T02|1 -6|1|0|-|exclude root
+A02|1 -8|-8|EMPTY|-|omit unpaired middle
+D03|2 9 3|3|9|-|always start at zero
+R08|4 0|1|0|-|omit empty selection when n positive

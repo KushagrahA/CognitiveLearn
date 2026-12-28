@@ -1,0 +1,34 @@
+[Unit]
+Description=CognitiveLearn private C++17 runner
+After=docker.service
+Requires=docker.service cljobs.slice
+StartLimitIntervalSec=300
+StartLimitBurst=4
+
+[Service]
+Type=simple
+Environment=CL_JOB_SLICE=1
+User=clrunner
+Group=clrunner
+SupplementaryGroups=docker
+WorkingDirectory=/opt/cl-judge
+ExecStart=/usr/bin/python3 -B -u service.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+LimitCORE=0
+MemoryMax=300M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

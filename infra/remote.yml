@@ -1,0 +1,57 @@
+x-worker: &worker
+  image: cognitive-pilot:local
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 300m
+  restart: unless-stopped
+  logging:
+    driver: none
+  depends_on:
+    db:
+      condition: service_healthy
+x-runtime: &runtime
+  APP_ENV: pilot
+  JUDGE_MODE: remote
+  RUNNER_VERIFIED: 'yes'
+services:
+  api:
+    environment:
+      <<: *runtime
+    volumes: ["pulse:/pulse:ro"]
+  migrate:
+    environment:
+      GRADER_PASS: ${GRADER_PASS:?}
+      FEEDBACK_PASS: ${FEEDBACK_PASS:?}
+  judge:
+    <<: *worker
+    command: ["python","worker.py"]
+    environment:
+      <<: *runtime
+      DATABASE_URL: postgresql+psycopg://grader:${GRADER_PASS:?}@db/classroom
+    networks: [private,transport]
+    volumes: ["pulse:/pulse","../private/judge:/judge:ro"]
+    healthcheck:
+      test: ["CMD","python","-c","import time,os; assert time.time()-os.stat('/pulse/judge').st_mtime<12"]
+      interval: 5s
+      timeout: 3s
+      retries: 4
+  feedback:
+    <<: *worker
+    command: ["python","learning.py"]
+    environment:
+      <<: *runtime
+      FEEDBACK_MODE: template
+      DATABASE_URL: postgresql+psycopg://tutor:${FEEDBACK_PASS:?}@db/classroom
+    networks: [private]
+    volumes: ["pulse:/pulse"]
+    healthcheck:
+      test: ["CMD","python","-c","import time,os; assert time.time()-os.stat('/pulse/feedback').st_mtime<12"]
+      interval: 5s
+      timeout: 3s
+      retries: 4
+volumes:
+  pulse: {}
+networks:
+  transport: {}

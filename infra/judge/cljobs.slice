@@ -1,0 +1,4 @@
+[Unit]
+Description=CognitiveLearn isolated job accounting
+[Slice]
+MemoryAccounting=yes

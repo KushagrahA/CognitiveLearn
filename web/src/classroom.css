@@ -1,0 +1,219 @@
+.school {
+  color: #183c37;
+}
+.school .desk {
+  max-width: 1120px;
+  margin: 42px auto;
+  padding: 0 22px;
+}
+.school .card,
+.school.join {
+  background: white;
+  border: 1px solid #d7e2de;
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 30px);
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.school.join {
+  margin: auto;
+  width: min(480px, 94vw);
+}
+.school.join::backdrop {
+  background: #102f2c88;
+}
+.school h1 {
+  display: block;
+  margin: 6px 0 25px;
+  line-height: 1.2;
+}
+.school h2 {
+  margin: 5px 0 12px;
+  letter-spacing: -0.5px;
+}
+.school a {
+  color: #05664f;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.school header a {
+  margin-left: auto;
+  font-size: 14px;
+}
+.school header button,
+header .classButton {
+  margin-left: 12px;
+}
+header .classButton {
+  margin-left: auto;
+}
+header .classButton + .progressButton {
+  margin-left: 8px;
+}
+.school .access,
+.school .empty {
+  max-width: 490px;
+  margin: 9vh auto;
+  box-shadow: 0 18px 60px #13483709;
+}
+.school .empty {
+  text-align: center;
+}
+.school .access > svg,
+.school .empty > svg {
+  background: #ddf5ee;
+  color: #0b745e;
+  padding: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+.school .access h1 {
+  margin: 18px 0;
+  font-size: 32px;
+}
+.school input[type="password"],
+.school select {
+  display: block;
+  padding: 12px;
+  border: 1px solid #b7cec6;
+  border-radius: 8px;
+  width: 100%;
+  font: inherit;
+  margin: 8px 0 16px;
+}
+.school .choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid #d9e5df;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+.school .choice:has(:checked) {
+  background: #e9faf4;
+  border-color: #1a856e;
+}
+.school .choice p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+.school input {
+  accent-color: #087964;
+}
+.school .primary {
+  padding: 13px 20px;
+  margin-top: 15px;
+  width: 100%;
+}
+.school .stats,
+.school .reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.school .stats h2 {
+  font-size: 34px;
+  margin: 8px 0 0;
+}
+.school .reviewGrid {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: start;
+}
+.school .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.school .row select,
+.school .row button {
+  width: auto;
+  margin: 0;
+}
+.school progress {
+  accent-color: #087964;
+  flex: 1;
+}
+.school .scroll {
+  overflow: auto;
+}
+.school table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.school th,
+.school td {
+  padding: 12px;
+  border-bottom: 1px solid #e2ebe6;
+  white-space: nowrap;
+}
+.school [role="alert"] {
+  color: #882d11;
+}
+.school .staffLink {
+  display: block;
+  margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .school .stats,
+  .school .reviewGrid {
+    display: block;
+  }
+  .school .desk {
+    margin: 22px auto;
+    padding: 0 12px;
+  }
+  .school h1 {
+    font-size: 28px;
+  }
+  header .classButton,
+  header .classButton + .progressButton,
+  header .progressButton ~ button {
+    margin-left: 4px;
+  }
+  header .classButton {
+    margin-left: auto;
+  }
+  header .classButton ~ button,
+  header .classButton {
+    padding: 7px 5px;
+  }
+}
+@media (max-width: 390px) {
+  header:has(.classButton) strong {
+    font-size: 13px;
+  }
+  header:has(.classButton) strong svg {
+    display: none;
+  }
+}
+.school.join {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.school .studyTerms {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.school .studySteps,
+.school .studyTerms {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f0f7f4;
+  margin: 12px 0;
+}
+.school .studySteps .row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #d2e4db;
+  padding: 6px 0;
+}
+.school .studySteps span {
+  font-weight: 600;
+  color: #186355;
+}
